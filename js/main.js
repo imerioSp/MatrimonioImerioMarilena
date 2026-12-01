@@ -17,9 +17,9 @@ document.addEventListener("DOMContentLoaded", () => {
   initScrollReveal();
   initLocationMedia();
   initTravelTabs();
-  initRsvpForm();
+  if (typeof initRsvpForm === "function") initRsvpForm();
   initMobileCta();
-  initRsvpA11y();
+  if (typeof initRsvpA11y === "function") initRsvpA11y();
   initLazyMaps();
 });
 
@@ -221,146 +221,7 @@ function setupTabs(tabs, panelFor, idPrefix, focusablePanels) {
   select(tabs.find((t) => t.classList.contains("active")) || tabs[0], false);
 }
 
-/* 6. Modulo RSVP Interattivo */
-function initRsvpForm() {
-  const form = document.getElementById("rsvpForm");
-  if (!form) return;
-
-  const attendanceRadios = form.querySelectorAll('input[name="attendance"]');
-  const attendanceDetails = document.getElementById("attendanceDetails");
-  const childrenCount = document.getElementById("childrenCount");
-  const childrenAgesWrap = document.getElementById("childrenAgesWrap");
-  const childrenAgesGrid = document.getElementById("childrenAgesGrid");
-  const statusEl = document.getElementById("formStatus");
-  const resultBox = document.getElementById("rsvpResult");
-  const summaryPreview = document.getElementById("summaryPreview");
-  const btnWA = document.getElementById("btnSendWhatsApp");
-  const btnEmail = document.getElementById("btnSendEmail");
-  const btnCopy = document.getElementById("btnCopySummary");
-
-  // Mostra/nascondi dettagli in base alla partecipazione
-  attendanceRadios.forEach((radio) => {
-    radio.addEventListener("change", () => {
-      const attending = form.querySelector('input[name="attendance"]:checked').value.startsWith("Sì");
-      attendanceDetails.classList.toggle("hidden", !attending);
-    });
-  });
-
-  // Campi dinamici per le età dei bambini
-  childrenCount.addEventListener("change", () => {
-    const count = parseInt(childrenCount.value, 10) || 0;
-    childrenAgesGrid.innerHTML = "";
-    childrenAgesWrap.classList.toggle("hidden", count === 0);
-
-    for (let i = 1; i <= count; i++) {
-      const input = document.createElement("input");
-      input.type = "text";
-      input.name = "childAge_" + i;
-      input.placeholder = `Età bambino ${i} (es. 4 anni)`;
-      input.setAttribute("aria-label", `Età del bambino ${i}`);
-      childrenAgesGrid.appendChild(input);
-    }
-  });
-
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    statusEl.textContent = "";
-
-    const guestName = document.getElementById("guestName").value.trim();
-    if (!guestName) {
-      statusEl.textContent = "Per favore inserite nome e cognome.";
-      document.getElementById("guestName").focus();
-      return;
-    }
-
-    const attendance = form.querySelector('input[name="attendance"]:checked').value;
-    const attending = attendance.startsWith("Sì");
-    const adults = document.getElementById("adultsCount").value;
-    const children = parseInt(childrenCount.value, 10) || 0;
-    const ages = Array.from(childrenAgesGrid.querySelectorAll("input"))
-      .map((el, idx) => (el.value.trim() ? `Bambino ${idx + 1}: ${el.value.trim()}` : null))
-      .filter(Boolean);
-    const dietary = document.getElementById("dietary").value;
-    const allergies = document.getElementById("allergies").value.trim() || "Nessuna";
-    const hotel = form.querySelector('input[name="hotel"]:checked').value;
-    const notes = document.getElementById("notes").value.trim();
-
-    const lines = [
-      "RSVP Matrimonio Imerio & Marilena (9 ottobre 2027)",
-      "--------------------------------------------------",
-      `Ospite/i: ${guestName}`,
-      `Presenza: ${attendance}`
-    ];
-
-    if (attending) {
-      lines.push(`Adulti: ${adults}`);
-      lines.push(`Bambini: ${children}${ages.length ? " (" + ages.join(", ") + ")" : ""}`);
-      lines.push(`Menu: ${dietary}`);
-      lines.push(`Allergie/Intolleranze: ${allergies}`);
-      lines.push(`Hotel Chiostro San Francesco: ${hotel}`);
-    }
-
-    if (notes) {
-      lines.push(`Note/Messaggio: ${notes}`);
-    }
-
-    const messageText = lines.join("\n");
-
-    // Salva copia locale di sicurezza
-    try {
-      localStorage.setItem("rsvp_imerio_marilena_last", messageText);
-    } catch (err) {
-      // Ignora se storage non disponibile
-    }
-
-    // Aggiorna riepilogo e link di invio diretto
-    summaryPreview.textContent = messageText;
-    if (btnWA && CONFIG.whatsappNumber) btnWA.href = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(messageText)}`;
-    if (btnEmail && CONFIG.emailAddress) btnEmail.href = `mailto:${CONFIG.emailAddress}?subject=${encodeURIComponent("RSVP Matrimonio - " + guestName)}&body=${encodeURIComponent(messageText)}`;
-
-    // Se è stato configurato Formspree, invia automaticamente in background
-    if (CONFIG.formspreeEndpoint) {
-      statusEl.textContent = "Invio automatico in corso...";
-      try {
-        const res = await fetch(CONFIG.formspreeEndpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({
-            guestName,
-            attendance,
-            adults: attending ? adults : 0,
-            children: attending ? children : 0,
-            childrenAges: ages.join(", "),
-            dietary: attending ? dietary : "-",
-            allergies: attending ? allergies : "-",
-            hotel: attending ? hotel : "-",
-            notes
-          })
-        });
-        statusEl.textContent = res.ok
-          ? "Conferma registrata automaticamente! Puoi comunque inviarla anche su WhatsApp."
-          : "Usa uno dei pulsanti qui sotto per inviare la conferma.";
-      } catch {
-        statusEl.textContent = "Usa uno dei pulsanti qui sotto per inviare la conferma.";
-      }
-    }
-
-    resultBox.classList.remove("hidden");
-    resultBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  });
-
-  btnCopy.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(summaryPreview.textContent);
-      btnCopy.textContent = "Copiato!";
-      setTimeout(() => {
-        btnCopy.textContent = "Copia testo";
-      }, 2000);
-    } catch {
-      btnCopy.textContent = "Seleziona e copia";
-    }
-  });
-}
+/* Moduli RSVP delegati a js/rsvp.js */
 
 /* 7. Pulsante "Conferma" fisso su mobile: nascosto quando la sezione RSVP
       (o il pulsante "Conferma" della hero) è visibile. Non tocca l'invio del modulo. */
@@ -382,22 +243,7 @@ function initMobileCta() {
   targets.forEach((el) => observer.observe(el));
 }
 
-/* 8. Accessibilità del modulo RSVP: aria-invalid sul nome mancante.
-      Listener separato e passivo: non blocca, non modifica e non invia nulla. */
-function initRsvpA11y() {
-  const form = document.getElementById("rsvpForm");
-  const name = document.getElementById("guestName");
-  if (!form || !name) return;
-
-  const check = () => {
-    if (name.value.trim()) name.removeAttribute("aria-invalid");
-    else name.setAttribute("aria-invalid", "true");
-  };
-  form.addEventListener("submit", check);
-  name.addEventListener("input", () => {
-    if (name.value.trim()) name.removeAttribute("aria-invalid");
-  });
-}
+/* Accessibilità RSVP delegata a js/rsvp.js */
 
 /* 9. Mappe Google caricate solo al tocco (evitano ~5 MB su mobile e i cookie di Google
       finché l'ospite non le apre). Separato dal modulo RSVP. */
