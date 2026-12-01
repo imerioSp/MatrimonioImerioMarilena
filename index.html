@@ -464,6 +464,49 @@
                   </div>
 
                   <div class="form-group full hidden" id="dietaryNotesWrap">
+                    <label for="dietaryNotes">Specifica allergie, intolleranze o esigenze particolari</label>
+                    <input type="text" id="dietaryNotes" name="dietaryNotes" placeholder="Es. allergia grave alle arachidi, lattosio..." />
+                  </div>
+
+                  <div class="form-group full">
+                    <label for="guestMessage">Un messaggio per gli sposi (opzionale)</label>
+                    <textarea id="guestMessage" name="guestMessage" rows="3" placeholder="Scrivi qui un pensiero per Imerio e Marilena..."></textarea>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group full form-submit-wrap">
+                <button type="submit" class="btn btn-primary" id="submitRsvpBtn">
+                  <span class="btn-text">Invia conferma</span>
+                  <span class="btn-spinner" aria-hidden="true"></span>
+                </button>
+                <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+              </div>
+            </div>
+          </form>
+
+          <!-- Blocco successo RSVP -->
+          <div class="rsvp-success hidden" id="rsvpSuccess" tabindex="-1" aria-live="polite">
+            <div class="success-icon" aria-hidden="true">✨</div>
+            <h3>Grazie per la conferma!</h3>
+            <p id="successMessageText">La tua risposta è stata registrata con successo.</p>
+            <div class="rsvp-summary-box" id="rsvpSummaryBox"></div>
+            <div class="success-actions">
+              <button type="button" class="btn btn-outline btn-sm" id="copySummaryBtn">Copia riepilogo</button>
+              <button type="button" class="btn btn-text btn-sm" id="resetRsvpBtn">Modifica risposta</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section> (nessuna esigenza particolare)</option>
+                      <option value="Vegetariano">Vegetariano</option>
+                      <option value="Vegano">Vegano</option>
+                      <option value="Celiaco / Senza glutine">Celiaco / Senza glutine</option>
+                      <option value="Altre allergie / intolleranze">Altre allergie / intolleranze</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group full hidden" id="dietaryNotesWrap">
                     <label for="dietaryNotes">Specifica esigenze o intolleranze particolari</label>
                     <input type="text" id="dietaryNotes" name="dietaryNotes" placeholder="Es. allergia grave alle arachidi, intolleranza al lattosio" />
                   </div>
