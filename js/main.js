@@ -21,6 +21,9 @@ document.addEventListener("DOMContentLoaded", () => {
   initMobileCta();
   if (typeof initRsvpA11y === "function") initRsvpA11y();
   initLazyMaps();
+  initFaqAccordion();
+  initInfoLinks();
+  initDeepLinkHash();
 });
 
 /* 1. Navigazione & Menu Mobile */
@@ -251,7 +254,7 @@ function initLazyMaps() {
   document.querySelectorAll(".map-lazy").forEach((wrap) => {
     const btn = wrap.querySelector(".map-load");
     if (!btn) return;
-    btn.addEventListener("click", () => {
+    btn.addEventListener(\> "click", () => {
       const iframe = document.createElement("iframe");
       iframe.title = wrap.dataset.mapTitle || "Mappa";
       iframe.referrerPolicy = "no-referrer-when-downgrade";
@@ -261,4 +264,57 @@ function initLazyMaps() {
       iframe.focus();
     });
   });
+}
+
+/* 10. Hub Informazioni Ospiti: FAQ Accordion, Link Normali e Deep-linking */
+function initFaqAccordion() {
+  const categories = document.querySelectorAll(".faq-category");
+  if (!categories.length) return;
+
+  categories.forEach((cat) => {
+    const detailsList = cat.querySelectorAll("details.faq-item");
+    detailsList.forEach((detail) => {
+      detail.addEventListener("toggle", () => {
+        if (detail.open) {
+          detailsList.forEach((other) => {
+            if (other !== detail && other.open) {
+              other.open = false;
+            }
+          });
+        }
+      });
+    });
+  });
+}
+
+function initInfoLinks() {
+  const infoContainer = document.getElementById("info");
+  if (!infoContainer) return;
+
+  const links = infoContainer.querySelectorAll("a[href]");
+  links.forEach((link) => {
+    const href = link.getAttribute("href") || "";
+    if (href.startsWith("http") && !link.hasAttribute("target")) {
+      link.setAttribute("target", "_blank");
+      link.setAttribute("rel", "noopener noreferrer");
+    }
+    if (href.startsWith("https://maps.google.com") && !link.hasAttribute("aria-label")) {
+      const text = link.textContent.trim();
+      link.setAttribute("aria-label", `Apri indicazioni per ${text || "la location"} su Google Maps`);
+    }
+  });
+}
+
+function initDeepLinkHash() {
+  if (!window.location.hash) return;
+  const targetEl = document.querySelector(window.location.hash);
+  if (!targetEl) return;
+
+  if (targetEl.tagName === "DETAILS" && targetEl.classList.contains("faq-item")) {
+    targetEl.open = true;
+    const summary = targetEl.querySelector("summary");
+    if (summary) summary.focus();
+  } else if (targetEl.classList.contains("timeline-item") || targetEl.classList.contains("accommodation-card")) {
+    targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
 }
