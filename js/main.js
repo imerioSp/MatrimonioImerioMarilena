@@ -254,7 +254,7 @@ function initLazyMaps() {
   document.querySelectorAll(".map-lazy").forEach((wrap) => {
     const btn = wrap.querySelector(".map-load");
     if (!btn) return;
-    btn.addEventListener(\> "click", () => {
+    btn.addEventListener("click", () => {
       const iframe = document.createElement("iframe");
       iframe.title = wrap.dataset.mapTitle || "Mappa";
       iframe.referrerPolicy = "no-referrer-when-downgrade";
