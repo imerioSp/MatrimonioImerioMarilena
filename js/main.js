@@ -294,11 +294,23 @@ function initInfoLinks() {
   const links = infoContainer.querySelectorAll("a[href]");
   links.forEach((link) => {
     const href = link.getAttribute("href") || "";
-    if (href.startsWith("http") && !link.hasAttribute("target")) {
+    let parsedUrl = null;
+    try {
+      parsedUrl = new URL(href, window.location.origin);
+    } catch {
+      return;
+    }
+    const isHttp = parsedUrl.protocol === "http:" || parsedUrl.protocol === "https:";
+    const isExternal = isHttp && parsedUrl.origin !== window.location.origin;
+    if (isExternal && !link.hasAttribute("target")) {
       link.setAttribute("target", "_blank");
       link.setAttribute("rel", "noopener noreferrer");
     }
-    if (href.startsWith("https://maps.google.com") && !link.hasAttribute("aria-label")) {
+    if (
+      parsedUrl.protocol === "https:" &&
+      parsedUrl.hostname === "maps.google.com" &&
+      !link.hasAttribute("aria-label")
+    ) {
       const text = link.textContent.trim();
       link.setAttribute("aria-label", `Apri indicazioni per ${text || "la location"} su Google Maps`);
     }
@@ -307,7 +319,13 @@ function initInfoLinks() {
 
 function initDeepLinkHash() {
   if (!window.location.hash) return;
-  const targetEl = document.querySelector(window.location.hash);
+  let targetId = "";
+  try {
+    targetId = decodeURIComponent(window.location.hash.slice(1));
+  } catch {
+    return;
+  }
+  const targetEl = targetId ? document.getElementById(targetId) : null;
   if (!targetEl) return;
 
   if (targetEl.tagName === "DETAILS" && targetEl.classList.contains("faq-item")) {
