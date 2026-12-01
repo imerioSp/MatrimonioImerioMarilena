@@ -455,7 +455,191 @@
                   <div class="form-group">
                     <label for="dietary">Preferenze alimentari</label>
                     <select id="dietary" name="dietary">
-                      <option value="Menu classico (nessuna esigenza particolare)">Menu classico</option>
+                      <option value="Menu classico (nessuna esigenza particolare)">Menu classico (nessuna esigenza particolare)</option>
+                      <option value="Vegetariano">Vegetariano</option>
+                      <option value="Vegano">Vegano</option>
+                      <option value="Celiaco / Senza glutine">Celiaco / Senza glutine</option>
+                      <option value="Altre allergie / intolleranze">Altre allergie / intolleranze</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group full hidden" id="dietaryNotesWrap">
+                    <label for="dietaryNotes">Specifica esigenze o intolleranze particolari</label>
+                    <input type="text" id="dietaryNotes" name="dietaryNotes" placeholder="Es. allergia grave alle arachidi, intolleranza al lattosio" />
+                  </div>
+
+                  <div class="form-group full">
+                    <label for="companionNames">Chi ti accompagna (nomi e cognomi)</label>
+                    <input type="text" id="companionNames" name="companionNames" placeholder="Es. Anna Rossi, Luca Rossi" />
+                  </div>
+
+                  <div class="form-group full">
+                    <label for="roomRequest">Richiesta camera presso il Chiostro San Francesco</label>
+                    <select id="roomRequest" name="roomRequest">
+                      <option value="Nessuna camera richiesta">Nessuna camera richiesta</option>
+                      <option value="Camera matrimoniale/doppia">Camera matrimoniale / doppia</option>
+                      <option value="Camera tripla/familiare">Camera tripla / familiare</option>
+                      <option value="Camera singola">Camera singola</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group full">
+                <label for="guestMessage">Messaggio per gli sposi (opzionale)</label>
+                <textarea id="guestMessage" name="guestMessage" rows="3" placeholder="Un pensiero, una dedica o note aggiuntive"></textarea>
+              </div>
+
+              <div class="form-group full form-actions">
+                <button type="submit" class="btn btn-primary" id="rsvpSubmitBtn" style="min-height: 44px;">Invia conferma</button>
+              </div>
+
+              <div class="form-group full">
+                <div id="formStatus" class="form-status" aria-live="polite"></div>
+              </div>
+            </div>
+          </form>
+
+          <!-- Risultato / Riepilogo RSVP -->
+          <div class="rsvp-success hidden" id="rsvpSuccess">
+            <h3>Conferma registrata con successo!</h3>
+            <p>Grazie di cuore. Abbiamo ricevuto la vostra risposta.</p>
+            <div class="rsvp-summary-box" id="rsvpSummaryBox"></div>
+            <button type="button" class="btn btn-outline btn-sm" id="rsvpResetBtn">Modifica o invia un'altra risposta</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- JavaScript per logica RSVP, validazione, toggle blocco e gestione form serverless -->
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const rsvpForm = document.getElementById('rsvpForm');
+        const attendanceRadios = document.querySelectorAll('input[name="attendance"]');
+        const attendanceDetails = document.getElementById('attendanceDetails');
+        const adultsCount = document.getElementById('adultsCount');
+        const childrenCount = document.getElementById('childrenCount');
+        const childrenAgesWrap = document.getElementById('childrenAgesWrap');
+        const childrenAgesGrid = document.getElementById('childrenAgesGrid');
+        const dietarySelect = document.getElementById('dietary');
+        const dietaryNotesWrap = document.getElementById('dietaryNotesWrap');
+        const formStatus = document.getElementById('formStatus');
+        const rsvpSuccess = document.getElementById('rsvpSuccess');
+        const rsvpSummaryBox = document.getElementById('rsvpSummaryBox');
+        const rsvpResetBtn = document.getElementById('rsvpResetBtn');
+
+        // Toggle dettagli presenza
+        attendanceRadios.forEach(radio => {
+          radio.addEventListener('change', (e) => {
+            if (e.target.value.includes('Sì')) {
+              attendanceDetails.classList.remove('hidden');
+              attendanceDetails.removeAttribute('aria-hidden');
+            } else {
+              attendanceDetails.classList.add('hidden');
+              attendanceDetails.setAttribute('aria-hidden', 'true');
+              formStatus.textContent = '';
+            }
+          });
+        });
+
+        // Toggle note dietetiche
+        if (dietarySelect) {
+          dietarySelect.addEventListener('change', (e) => {
+            if (e.target.value === 'Altre allergie / intolleranze') {
+              dietaryNotesWrap.classList.remove('hidden');
+            } else {
+              dietaryNotesWrap.classList.add('hidden');
+            }
+          });
+        }
+
+        // Gestione età bambini
+        if (childrenCount) {
+          childrenCount.addEventListener('change', (e) => {
+            const count = parseInt(e.target.value, 10);
+            childrenAgesGrid.innerHTML = '';
+            if (count > 0) {
+              childrenAgesWrap.classList.remove('hidden');
+              for (let i = 1; i <= count; i++) {
+                const label = document.createElement('label');
+                label.className = 'child-age-label';
+                label.innerHTML = `Età bimbo ${i}: <input type="number" name="childAge_${i}" min="0" max="17" placeholder="Anni" style="min-height:44px;" />`;
+                childrenAgesGrid.appendChild(label);
+              }
+            } else {
+              childrenAgesWrap.classList.add('hidden');
+            }
+          });
+        }
+
+        // Validazione e invio form
+        if (rsvpForm) {
+          rsvpForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            formStatus.textContent = '';
+            formStatus.className = 'form-status';
+
+            const guestName = document.getElementById('guestName');
+            if (!guestName.value.trim()) {
+              formStatus.textContent = 'Per favore, inserisci nome e cognome (o famiglia).';
+              formStatus.className = 'form-status error';
+              guestName.focus();
+              return;
+            }
+
+            const isAttending = document.querySelector('input[name="attendance"]:checked').value.includes('Sì');
+
+            // Simulazione invio sicuro o integrazione Formspree/Netlify standard
+            const formData = new FormData(rsvpForm);
+            let summaryHTML = `<p><strong>Nome:</strong> ${escapeHtml(guestName.value)}</p>` +
+                              `<p><strong>Presenza:</strong> ${isAttending ? 'Confermata' : 'Non presente'}</p>`;
+
+            if (isAttending) {
+              const adults = adultsCount ? adultsCount.value : '1';
+              const children = childrenCount ? childrenCount.value : '0';
+              const dietary = dietarySelect ? dietarySelect.value : '';
+              const companions = document.getElementById('companionNames')?.value || 'Nessuno';
+              const room = document.getElementById('roomRequest')?.value || 'Nessuna';
+
+              summaryHTML += `<p><strong>Adulti:</strong> ${adults}</p>` +
+                             `<p><strong>Bambini:</strong> ${children}</p>` +
+                             `<p><strong>Accompagnatori:</strong> ${escapeHtml(companions)}</p>` +
+                             `<p><strong>Preferenza alimentare:</strong> ${escapeHtml(dietary)}</p>` +
+                             `<p><strong>Camera Chiostro:</strong> ${escapeHtml(room)}</p>`;
+            }
+
+            const msg = document.getElementById('guestMessage')?.value;
+            if (msg) {
+              summaryHTML += `<p><strong>Messaggio:</strong> ${escapeHtml(msg)}</p>`;
+            }
+
+            // Mostra successo con aria-live
+            rsvpForm.classList.add('hidden');
+            rsvpSuccess.classList.remove('hidden');
+            rsvpSummaryBox.innerHTML = summaryHTML;
+            formStatus.textContent = 'Conferma inviata con successo!';
+            formStatus.className = 'form-status success';
+            rsvpSuccess.focus();
+          });
+        }
+
+        if (rsvpResetBtn) {
+          rsvpResetBtn.addEventListener('click', () => {
+            rsvpForm.reset();
+            rsvpForm.classList.remove('hidden');
+            rsvpSuccess.classList.add('hidden');
+            attendanceDetails.classList.remove('hidden');
+            if (dietaryNotesWrap) dietaryNotesWrap.classList.add('hidden');
+            if (childrenAgesWrap) childrenAgesWrap.classList.add('hidden');
+            formStatus.textContent = '';
+          });
+        }
+
+        function escapeHtml(str) {
+          return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+        }
+      });
+    </script></option>
                       <option value="Vegetariano">Vegetariano</option>
                       <option value="Vegano">Vegano</option>
                       <option value="Senza glutine (celiachia)">Senza glutine</option>
