@@ -1,4 +1,4 @@
-import { tokenMatches } from "../lib/token.js";
+import { requestExportToken, exportTokenValid } from "../lib/auth.js";
 import { loadWorkbookBuffer } from "../lib/storage.js";
 
 export default async function handler(req, res) {
@@ -10,11 +10,9 @@ export default async function handler(req, res) {
     return;
   }
 
-  const url = new URL(req.url, "http://localhost");
-  const provided = url.searchParams.get("token") || "";
-  const expected = process.env.EXPORT_TOKEN || "";
+  const provided = requestExportToken(req);
 
-  if (!expected || !tokenMatches(provided, expected)) {
+  if (!exportTokenValid(provided)) {
     res.statusCode = 401;
     res.setHeader("Content-Type", "text/plain; charset=utf-8");
     res.setHeader("Cache-Control", "no-store");
