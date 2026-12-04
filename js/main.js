@@ -6,8 +6,12 @@ const CONFIG = {
   weddingDateISO: "2027-10-09T15:00:00+02:00",
   whatsappNumber: "",
   emailAddress: "",
+  // Endpoint della funzione Vercel (es. "https://PROGETTO.vercel.app/api/rsvp").
+  // Se è vuoto, il modulo resta solo locale (riepilogo da copiare), come oggi.
+  rsvpEndpoint: "",
   // OPZIONALE: inserisci il tuo endpoint gratuito Formspree (es. "https://formspree.io/f/xxxxxxxx")
   // per ricevere automaticamente ogni RSVP via email oltre ai pulsanti WhatsApp/Email.
+  // Usato solo se rsvpEndpoint è vuoto.
   formspreeEndpoint: ""
 };
 
