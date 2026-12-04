@@ -113,7 +113,7 @@ WEDDING_EVENTS.forEach((event) => {
   } else {
     assert(!/DTEND/.test(ics), `${event.id}: DTEND non dovrebbe essere inventato`);
     assert(event.endPlaceholder, `${event.id}: senza end serve un placeholder esplicito`);
-    assert(unfolded.includes(event.endPlaceholder.replace(/,/g, "\\,")), `${event.id}: il placeholder di fine deve comparire nel DESCRIPTION`);
+    assert(unfolded.includes(WeddingIcs.escapeText(event.endPlaceholder)), `${event.id}: il placeholder di fine deve comparire nel DESCRIPTION`);
   }
 
   // I link template non fanno rete: controlliamo solo la forma
