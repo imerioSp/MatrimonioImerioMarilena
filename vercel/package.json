@@ -1,0 +1,17 @@
+{
+  "name": "matrimonio-rsvp-api",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "@vercel/blob": "^2.0.0",
+    "exceljs": "^4.4.0",
+    "resend": "^6.0.0"
+  }
+}

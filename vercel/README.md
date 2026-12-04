@@ -1,0 +1,18 @@
+# API RSVP (Vercel)
+
+Funzioni serverless per salvare le conferme del modulo in un file Excel privato e avvisare gli sposi via email. Questa cartella è la radice del progetto Vercel: il sito statico resta su GitHub Pages e non va deployato da qui.
+
+## Endpoint
+
+- `POST /api/rsvp` — riceve la conferma (CORS solo da `https://imeriosp.github.io`)
+- `GET /api/rsvp-export?token=...` — scarica il file Excel; richiede `EXPORT_TOKEN`
+
+## Test in locale
+
+```bash
+cd vercel
+npm ci
+npm test
+```
+
+Il deploy su Vercel e le chiavi si fanno solo dopo l'ok di Imerio. Le variabili d'ambiente sono elencate in `.env.example` (senza valori).

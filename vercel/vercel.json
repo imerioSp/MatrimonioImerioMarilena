@@ -1,0 +1,11 @@
+{
+  "framework": null,
+  "functions": {
+    "api/rsvp.js": {
+      "maxDuration": 20
+    },
+    "api/rsvp-export.js": {
+      "maxDuration": 15
+    }
+  }
+}

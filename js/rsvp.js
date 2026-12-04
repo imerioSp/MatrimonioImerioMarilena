@@ -1,7 +1,7 @@
 /**
- * Modulo RSVP: validazione, riepilogo, invio opzionale via Formspree
- * e pulsanti WhatsApp/Email. Il comportamento e la destinazione dei dati
- * restano quelli del modulo originale (prima del merge che ha spezzato l'HTML).
+ * Modulo RSVP: validazione, riepilogo, invio opzionale alla funzione Vercel
+ * (CONFIG.rsvpEndpoint) o a Formspree, e pulsanti WhatsApp/Email.
+ * Se rsvpEndpoint è vuoto, il comportamento resta quello attuale.
  */
 function initRsvpForm() {
   const form = document.getElementById("rsvpForm");
@@ -18,6 +18,11 @@ function initRsvpForm() {
   const btnWA = document.getElementById("btnSendWhatsApp");
   const btnEmail = document.getElementById("btnSendEmail");
   const btnCopy = document.getElementById("btnCopySummary");
+  const submitBtn = form.querySelector('button[type="submit"]');
+
+  function setStatus(message) {
+    if (statusEl) statusEl.textContent = message;
+  }
 
   attendanceRadios.forEach((radio) => {
     radio.addEventListener("change", () => {
@@ -49,19 +54,19 @@ function initRsvpForm() {
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    if (statusEl) statusEl.textContent = "";
+    setStatus("");
 
     const guestNameEl = document.getElementById("guestName");
     const guestName = guestNameEl ? guestNameEl.value.trim() : "";
     if (!guestName) {
-      if (statusEl) statusEl.textContent = "Per favore inserite nome e cognome.";
+      setStatus("Per favore inserite nome e cognome.");
       if (guestNameEl) guestNameEl.focus();
       return;
     }
 
     const checkedAttendance = form.querySelector('input[name="attendance"]:checked');
     if (!checkedAttendance) {
-      if (statusEl) statusEl.textContent = "Selezionate se parteciperete o meno.";
+      setStatus("Selezionate se parteciperete o meno.");
       return;
     }
 
@@ -69,16 +74,18 @@ function initRsvpForm() {
     const attending = attendance.startsWith("Sì");
     const adults = document.getElementById("adultsCount")?.value || "1";
     const children = parseInt(childrenCount?.value, 10) || 0;
-    const ages = childrenAgesGrid
+    const ageInputs = childrenAgesGrid
       ? Array.from(childrenAgesGrid.querySelectorAll("input"))
-          .map((el, idx) => (el.value.trim() ? `Bambino ${idx + 1}: ${el.value.trim()}` : null))
-          .filter(Boolean)
       : [];
+    const ages = ageInputs
+      .map((el, idx) => (el.value.trim() ? `Bambino ${idx + 1}: ${el.value.trim()}` : null))
+      .filter(Boolean);
     const dietary = document.getElementById("dietary")?.value || "";
     const allergies = document.getElementById("allergies")?.value.trim() || "Nessuna";
     const hotelEl = form.querySelector('input[name="hotel"]:checked');
     const hotel = hotelEl ? hotelEl.value : "Non specificato";
     const notes = document.getElementById("notes")?.value.trim() || "";
+    const honeypot = form.querySelector('input[name="website"]')?.value || "";
 
     const lines = [
       "RSVP Matrimonio Imerio & Marilena (9 ottobre 2027)",
@@ -115,8 +122,70 @@ function initRsvpForm() {
       btnEmail.href = `mailto:${CONFIG.emailAddress}?subject=${encodeURIComponent("RSVP Matrimonio - " + guestName)}&body=${encodeURIComponent(messageText)}`;
     }
 
-    if (typeof CONFIG !== "undefined" && CONFIG.formspreeEndpoint) {
-      if (statusEl) statusEl.textContent = "Invio automatico in corso...";
+    const rsvpEndpoint =
+      typeof CONFIG !== "undefined" && CONFIG.rsvpEndpoint
+        ? String(CONFIG.rsvpEndpoint).trim()
+        : "";
+
+    if (rsvpEndpoint) {
+      const payload = {
+        guestName,
+        attendance,
+        notes,
+        website: honeypot
+      };
+      if (attending) {
+        payload.adults = Number(adults);
+        payload.children = children;
+        payload.dietary = dietary;
+        payload.allergies = allergies;
+        payload.hotel = hotel;
+        ageInputs.forEach((el, idx) => {
+          payload["childAge_" + (idx + 1)] = el.value.trim();
+        });
+      }
+
+      if (submitBtn) submitBtn.disabled = true;
+      setStatus("Invio in corso...");
+      try {
+        const res = await fetch(rsvpEndpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(payload)
+        });
+        let data = {};
+        try {
+          data = await res.json();
+        } catch {
+          data = {};
+        }
+        if (res.ok && data.ok !== false) {
+          setStatus(data.message || "Grazie, la vostra conferma è stata registrata.");
+          const intro = resultBox ? resultBox.querySelector(".result-intro") : null;
+          if (intro) {
+            intro.textContent =
+              "La vostra conferma è stata inviata agli sposi. Potete comunque copiare il riepilogo con il pulsante qui sotto.";
+          }
+          const badge = resultBox ? resultBox.querySelector(".result-badge") : null;
+          if (badge) badge.textContent = "✓ Conferma registrata";
+        } else {
+          setStatus(
+            data.error || "Non è stato possibile inviare la conferma. Riprovate tra poco."
+          );
+          if (submitBtn) submitBtn.disabled = false;
+          return;
+        }
+      } catch {
+        setStatus(
+          "Non è stato possibile inviare la conferma. Controllate la connessione e riprovate."
+        );
+        if (submitBtn) submitBtn.disabled = false;
+        return;
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    } else if (typeof CONFIG !== "undefined" && CONFIG.formspreeEndpoint) {
+      setStatus("Invio automatico in corso...");
       try {
         const res = await fetch(CONFIG.formspreeEndpoint, {
           method: "POST",
@@ -133,13 +202,13 @@ function initRsvpForm() {
             notes
           })
         });
-        if (statusEl) {
-          statusEl.textContent = res.ok
+        setStatus(
+          res.ok
             ? "Conferma registrata automaticamente! Puoi comunque inviarla anche su WhatsApp."
-            : "Usa uno dei pulsanti qui sotto per inviare la conferma.";
-        }
+            : "Usa uno dei pulsanti qui sotto per inviare la conferma."
+        );
       } catch {
-        if (statusEl) statusEl.textContent = "Usa uno dei pulsanti qui sotto per inviare la conferma.";
+        setStatus("Usa uno dei pulsanti qui sotto per inviare la conferma.");
       }
     }
 
