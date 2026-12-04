@@ -38,8 +38,8 @@ loadScript("js/events-config.js", context);
 
 const WeddingIcs = context.WeddingIcs || context.module.exports;
 const WEDDING_EVENTS = context.WEDDING_EVENTS;
-if (!WeddingIcs || !WEDDING_EVENTS || WEDDING_EVENTS.length < 2) {
-  fail("Moduli non caricati o eventi insufficienti.");
+if (!WeddingIcs || !WEDDING_EVENTS || WEDDING_EVENTS.length !== 1) {
+  fail("Moduli non caricati o atteso un solo evento.");
   console.error("Validazione ICS (JS) fallita:\n- " + errors.join("\n- "));
   process.exit(1);
 }
@@ -59,6 +59,9 @@ folded.split("\r\n").forEach((line, i) => {
 
 const reminders = [{ trigger: "-P7D" }, { trigger: "-P1D" }];
 fs.mkdirSync(outDir, { recursive: true });
+for (const name of fs.readdirSync(outDir)) {
+  if (name.endsWith(".ics")) fs.unlinkSync(path.join(outDir, name));
+}
 
 const ids = new Set();
 const starts = new Set();
@@ -108,23 +111,30 @@ WEDDING_EVENTS.forEach((event) => {
   const alarmCount = (ics.match(/BEGIN:VALARM/g) || []).length;
   assert(alarmCount === 2, `${event.id}: attesi 2 VALARM, trovati ${alarmCount}`);
 
-  if (event.end) {
-    assert(ics.includes("DTEND;TZID=Europe/Rome:"), `${event.id}: manca DTEND con TZID`);
-  } else {
-    assert(!/DTEND/.test(ics), `${event.id}: DTEND non dovrebbe essere inventato`);
-    assert(event.endPlaceholder, `${event.id}: senza end serve un placeholder esplicito`);
-    assert(unfolded.includes(WeddingIcs.escapeText(event.endPlaceholder)), `${event.id}: il placeholder di fine deve comparire nel DESCRIPTION`);
-  }
+  assert(event.end, `${event.id}: manca l'orario di fine`);
+  assert(ics.includes("DTEND;TZID=Europe/Rome:"), `${event.id}: manca DTEND con TZID`);
+  assert(ics.includes("DTSTART;TZID=Europe/Rome:20271009T145000"), `${event.id}: DTSTART deve essere le 14:50`);
+  assert(ics.includes("DTEND;TZID=Europe/Rome:20271009T161500"), `${event.id}: DTEND deve essere le 16:15`);
+  assert(event.title === "Matrimonio di Imerio e Marilena", `${event.id}: titolo inatteso`);
+  const expectedDescription = [
+    "Cerimonia nuziale di Imerio e Marilena.",
+    "Vi chiediamo di prendere posto entro le 14:50.",
+    "Chiesa di San Francesco d'Assisi al Vomero, Via Luca Giordano, 2, 80127 Napoli.",
+    "Ricevimento a Palazzo Belvedere, Via Aniello Falcone, 122, 80127 Napoli.",
+    "Dimora storica con terrazze panoramiche sul Golfo di Napoli."
+  ].join("\n");
+  assert(event.description === expectedDescription, `${event.id}: descrizione non corrisponde`);
+  assert(unfolded.includes(WeddingIcs.escapeText(expectedDescription)), `${event.id}: descrizione assente o diversa nel file ICS`);
+  assert(!unfolded.includes("ORARIO DI FINE RICEVIMENTO"), `${event.id}: il segnaposto di fine non deve comparire`);
+  assert(typeof WeddingIcs.outlookTemplateUrl === "undefined", "outlookTemplateUrl non deve essere esportato");
 
-  // I link template non fanno rete: controlliamo solo la forma
   const g = WeddingIcs.googleTemplateUrl(event);
-  const o = WeddingIcs.outlookTemplateUrl(event);
   assert(g.startsWith("https://calendar.google.com/calendar/render?"), `${event.id}: URL Google non valido`);
   assert(g.includes("ctz=Europe%2FRome") || g.includes("ctz=Europe/Rome"), `${event.id}: manca ctz Google`);
-  assert(o.startsWith("https://outlook.live.com/calendar/"), `${event.id}: URL Outlook non valido`);
+  assert(g.includes("20271009T145000") && g.includes("20271009T161500"), `${event.id}: date Google non corrette`);
 });
 
-assert(WEDDING_EVENTS.length >= 2, "servono almeno due eventi distinti");
+assert(WEDDING_EVENTS.length === 1, "atteso un solo evento");
 
 if (errors.length) {
   console.error("Validazione ICS (JS) fallita:\n- " + errors.join("\n- "));

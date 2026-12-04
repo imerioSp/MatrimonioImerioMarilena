@@ -1,6 +1,8 @@
 /**
- * Sezione calendario: genera ICS nel browser e apre solo URL di template
- * (Google Calendar, Outlook). Nessuna fetch e nessun dato personale inviato.
+ * Sezione calendario: un solo evento, aperto su Google Calendar
+ * oppure scaricato come ICS per Apple Calendar.
+ * I promemoria ICS (1 settimana e 1 giorno prima) sono fissi.
+ * Nessuna fetch e nessun dato personale inviato.
  */
 function initCalendarSection() {
   const root = document.getElementById("calendario");
@@ -8,39 +10,27 @@ function initCalendarSection() {
     return;
   }
 
+  const event = WEDDING_EVENTS[0];
+  if (!event) return;
+
   const statusEl = document.getElementById("calendarStatus");
-  const reminderInputs = root.querySelectorAll('input[name="calendarReminder"]');
-
-  function selectedReminders() {
-    const selected = [];
-    reminderInputs.forEach((input) => {
-      if (input.checked && input.value) {
-        selected.push({ trigger: input.value });
-      }
-    });
-    return selected;
-  }
-
-  function eventById(id) {
-    return WEDDING_EVENTS.find((event) => event.id === id);
-  }
+  const reminders = [{ trigger: "-P7D" }, { trigger: "-P1D" }];
 
   function announce(message) {
     if (!statusEl) return;
     statusEl.textContent = "";
-    // Forza l'annuncio anche se il testo è uguale alla volta precedente
     window.setTimeout(() => {
       statusEl.textContent = message;
     }, 20);
   }
 
-  function downloadIcs(event) {
-    const ics = WeddingIcs.buildCalendar(event, { reminders: selectedReminders() });
+  function downloadIcs() {
+    const ics = WeddingIcs.buildCalendar(event, { reminders });
     const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = event.id + "-imerio-marilena.ics";
+    link.download = "matrimonio-imerio-marilena.ics";
     document.body.appendChild(link);
     link.click();
     link.remove();
@@ -49,44 +39,22 @@ function initCalendarSection() {
 
   root.querySelectorAll("[data-calendar-action]").forEach((control) => {
     const action = control.getAttribute("data-calendar-action");
-    const ev = eventById(control.getAttribute("data-event-id"));
-    if (ev && action === "google") {
-      control.setAttribute("href", WeddingIcs.googleTemplateUrl(ev));
-    } else if (ev && action === "outlook") {
-      control.setAttribute("href", WeddingIcs.outlookTemplateUrl(ev));
+    if (action === "google") {
+      control.setAttribute("href", WeddingIcs.googleTemplateUrl(event));
     }
 
     control.addEventListener("click", (e) => {
-      const action = control.getAttribute("data-calendar-action");
-      const event = eventById(control.getAttribute("data-event-id"));
-      if (!event) return;
-
-      if (action === "google" || action === "outlook") {
-        const href =
-          action === "google"
-            ? WeddingIcs.googleTemplateUrl(event)
-            : WeddingIcs.outlookTemplateUrl(event);
-        control.setAttribute("href", href);
-        announce(
-          "Apro il modello di " +
-            (action === "google" ? "Google Calendar" : "Outlook") +
-            " per " +
-            event.kind.toLowerCase() +
-            ". Puoi ripetere l'operazione per l'altro evento."
-        );
+      if (action === "google") {
+        control.setAttribute("href", WeddingIcs.googleTemplateUrl(event));
+        announce("Apro il modello di Google Calendar per il matrimonio.");
         return;
       }
 
-      e.preventDefault();
-      downloadIcs(event);
-      const client = action === "apple" ? "Apple Calendar (file ICS)" : "il file ICS";
-      announce(
-        "Ho preparato " +
-          client +
-          " per " +
-          event.kind.toLowerCase() +
-          ". Puoi ripetere l'operazione per l'altro evento."
-      );
+      if (action === "apple") {
+        e.preventDefault();
+        downloadIcs();
+        announce("Ho preparato il file ICS per Apple Calendar.");
+      }
     });
   });
 }

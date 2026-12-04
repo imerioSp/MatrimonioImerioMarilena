@@ -18,8 +18,8 @@ except ImportError:
 def main() -> int:
     out_dir = Path(sys.argv[1] if len(sys.argv) > 1 else Path(__file__).parent / "output")
     files = sorted(out_dir.glob("*.ics"))
-    if len(files) < 2:
-        print(f"Attesi almeno 2 file ICS in {out_dir}, trovati {len(files)}", file=sys.stderr)
+    if len(files) != 1:
+        print(f"Atteso 1 file ICS in {out_dir}, trovati {len(files)}", file=sys.stderr)
         return 1
 
     errors: list[str] = []
@@ -51,6 +51,11 @@ def main() -> int:
         dtstart = event.get("DTSTART")
         if dtstart is not None and getattr(dtstart, "params", {}).get("TZID") != "Europe/Rome":
             errors.append(f"{path.name}: DTSTART senza TZID=Europe/Rome")
+        dtend = event.get("DTEND")
+        if not dtend:
+            errors.append(f"{path.name}: manca DTEND")
+        elif getattr(dtend, "params", {}).get("TZID") != "Europe/Rome":
+            errors.append(f"{path.name}: DTEND senza TZID=Europe/Rome")
         alarms = list(event.walk("VALARM"))
         triggers = set()
         for alarm in alarms:

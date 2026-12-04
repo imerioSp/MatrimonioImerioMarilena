@@ -10,7 +10,7 @@ matrimonio-imerio-marilena/
 ├── js/
 │   ├── main.js              # Countdown, mappe, tab trasporti, avvio moduli
 │   ├── rsvp.js              # Modulo RSVP (riepilogo e invio)
-│   ├── events-config.js     # Date, orari e luoghi di cerimonia e ricevimento
+│   ├── events-config.js     # Evento unico per la sezione calendario
 │   ├── ics.js               # Generazione del file ICS (RFC 5545) nel browser
 │   └── calendar.js          # Sezione "Aggiungi al calendario"
 ├── tests/
@@ -35,4 +35,3 @@ python3 tests/validate-html.py
 node tests/validate-ics.js
 ```
 
-Se manca l'orario di fine del ricevimento, va compilato il segnaposto `[ORARIO DI FINE RICEVIMENTO]` in `js/events-config.js`.
