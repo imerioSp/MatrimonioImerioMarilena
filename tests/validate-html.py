@@ -30,6 +30,12 @@ def main() -> int:
         errors.append("Atteso un solo #formStatus")
     if 'id="calendario"' not in HTML:
         errors.append("Manca la sezione #calendario")
+    if "calendar-reminders" in HTML or "calendar-card" in HTML:
+        errors.append("Nella sezione calendario sono rimaste schede o promemoria")
+    if 'data-calendar-action="outlook"' in HTML or "Scarica ICS" in HTML:
+        errors.append("Nella sezione calendario sono rimasti i pulsanti Outlook o Scarica ICS")
+    if "[ORARIO DI FINE RICEVIMENTO]" in HTML:
+        errors.append("È rimasto il segnaposto [ORARIO DI FINE RICEVIMENTO]")
     if HTML.count("<form") != HTML.count("</form>"):
         errors.append("Tag <form> non bilanciati")
     if HTML.count("<section") != HTML.count("</section>"):
