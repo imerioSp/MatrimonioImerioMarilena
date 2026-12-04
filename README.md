@@ -13,6 +13,10 @@ matrimonio-imerio-marilena/
 │   ├── events-config.js     # Evento unico per la sezione calendario
 │   ├── ics.js               # Generazione del file ICS (RFC 5545) nel browser
 │   └── calendar.js          # Sezione "Aggiungi al calendario"
+├── vercel/                  # Funzioni serverless RSVP (radice del progetto Vercel)
+│   ├── api/                 # POST /api/rsvp e GET /api/rsvp-export
+│   ├── lib/                 # Validazione, Excel, storage, email
+│   └── tests/               # Test unitari di validazione e xlsx
 ├── tests/
 │   ├── validate-html.py     # ID unici e integrità del markup
 │   ├── validate-ics.js      # Genera gli ICS e li controlla
@@ -33,5 +37,6 @@ matrimonio-imerio-marilena/
 python3 -m pip install -r tests/requirements.txt
 python3 tests/validate-html.py
 node tests/validate-ics.js
+cd vercel && npm ci && npm test
 ```
 

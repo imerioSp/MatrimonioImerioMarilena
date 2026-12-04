@@ -4,6 +4,9 @@ on:
   push:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   html-and-ics:
     name: HTML e file ICS
@@ -25,3 +28,27 @@ jobs:
 
       - name: Genera e valida gli ICS
         run: node tests/validate-ics.js
+
+  rsvp-api:
+    name: Test API RSVP
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: vercel
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: vercel/package-lock.json
+
+      - name: Installa le dipendenze
+        run: npm ci
+
+      - name: Test unitari (validazione e xlsx)
+        run: npm test
+

@@ -454,6 +454,9 @@
           <p class="section-lead">
             Vi chiediamo di confermare entro il <mark class="placeholder">[DATA]</mark>: bastano due minuti. Alla fine potrete copiare il riepilogo della vostra conferma.
           </p>
+          <p class="section-lead privacy-note">
+            I dati della vostra conferma vengono inviati solo agli sposi e conservati in un file accessibile esclusivamente a loro, per organizzare il matrimonio. Non vengono usati per altri scopi né condivisi con terzi.
+          </p>
         </div>
 
         <div class="rsvp-card reveal">
@@ -462,6 +465,11 @@
               <div class="form-group full">
                 <label for="guestName">Nome e cognome (o famiglia) *</label>
                 <input type="text" id="guestName" name="guestName" placeholder="Es. Marco Rossi e Giulia Bianchi" required aria-describedby="formStatus" autocomplete="name" />
+              </div>
+
+              <div class="hp-field" aria-hidden="true">
+                <label for="website">Sito web</label>
+                <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
               </div>
 
               <fieldset class="form-group full">

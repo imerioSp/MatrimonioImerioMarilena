@@ -6,3 +6,12 @@ Thumbs.db
 
 # File ICS generati dai test
 tests/output/
+
+# API Vercel (RSVP)
+vercel/node_modules/
+vercel/.env
+vercel/.vercel
+.env
+.env.*
+!.env.example
+!vercel/.env.example
