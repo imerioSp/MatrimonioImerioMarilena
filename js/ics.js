@@ -142,7 +142,7 @@
 
   function buildEvent(event, options) {
     const opts = options || {};
-    const reminders = opts.reminders || [];
+    const reminders = opts.reminders || [{ trigger: "-P7D" }, { trigger: "-P1D" }];
     const dtstamp = opts.dtstamp || formatUtc(new Date());
     const uid = event.uid || (event.id + "@imeriosp.github.io");
     const summary = event.title;
@@ -159,13 +159,8 @@
     if (event.location) {
       lines.push("LOCATION:" + escapeText(event.location));
     }
-    let description = event.description || "";
-    if (event.endPlaceholder) {
-      const note = "Orario di fine da confermare: " + event.endPlaceholder;
-      description = description ? description + "\n\n" + note : note;
-    }
-    if (description) {
-      lines.push("DESCRIPTION:" + escapeText(description));
+    if (event.description) {
+      lines.push("DESCRIPTION:" + escapeText(event.description));
     }
     lines.push("TRANSP:OPAQUE", "STATUS:CONFIRMED");
     lines.push.apply(lines, valarms(reminders, summary));
@@ -174,7 +169,7 @@
   }
 
   /**
-   * Costruisce un calendario con un solo evento (l'ospite può ripetere per l'altro).
+   * Costruisce un calendario ICS con un evento, TZID Europe/Rome e VALARM fissi.
    * Ritorna una stringa ICS con terminatori CRLF.
    */
   function buildCalendar(event, options) {
@@ -213,33 +208,8 @@
     return "https://calendar.google.com/calendar/render?" + params.toString();
   }
 
-  /**
-   * URL template di Outlook.com. Aperto dall'ospite, nessuna chiamata API.
-   */
-  function outlookTemplateUrl(event) {
-    const params = new URLSearchParams({
-      rru: "addevent",
-      path: "/calendar/action/compose",
-      subject: event.title,
-      startdt: event.start,
-      body: detailsForExternal(event),
-      location: event.location || "",
-      allday: "false"
-    });
-    if (event.end) {
-      params.set("enddt", event.end);
-    }
-    return "https://outlook.live.com/calendar/0/deeplink/compose?" + params.toString();
-  }
-
   function detailsForExternal(event) {
-    let text = event.description || "";
-    if (event.endPlaceholder) {
-      const note = "Orario di fine da confermare: " + event.endPlaceholder;
-      text = text ? text + "\n\n" + note : note;
-    }
-    text = text ? text + "\n\nFuso orario: Europe/Rome" : "Fuso orario: Europe/Rome";
-    return text;
+    return event.description || "";
   }
 
   return {
@@ -249,7 +219,6 @@
     formatLocal,
     formatUtc,
     buildCalendar,
-    googleTemplateUrl,
-    outlookTemplateUrl
+    googleTemplateUrl
   };
 });

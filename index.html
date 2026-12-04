@@ -423,7 +423,7 @@
       </div>
     </section>
 
-    <!-- Calendario: aggiungi cerimonia e ricevimento al tuo calendario -->
+    <!-- Calendario: un solo evento, Google Calendar o file ICS per Apple -->
     <section class="section" id="calendario">
       <div class="container">
         <div class="section-header reveal">
@@ -436,83 +436,9 @@
           </p>
         </div>
 
-        <fieldset class="calendar-reminders reveal">
-          <legend>Promemoria da includere nel file ICS (Apple Calendar e download)</legend>
-          <p class="calendar-reminders-note">
-            I promemoria valgono per i file ICS. I modelli di Google e Outlook si aprono nel servizio scelto da te e potrebbero non importare i promemoria.
-          </p>
-          <div class="calendar-reminder-options">
-            <label class="pill-option">
-              <input type="checkbox" name="calendarReminder" value="-P7D" checked />
-              <span>1 settimana prima</span>
-            </label>
-            <label class="pill-option">
-              <input type="checkbox" name="calendarReminder" value="-P1D" checked />
-              <span>1 giorno prima</span>
-            </label>
-          </div>
-        </fieldset>
-
-        <div class="calendar-grid">
-          <article class="calendar-card reveal" data-event-id="cerimonia">
-            <p class="calendar-kind">Cerimonia</p>
-            <h3>Chiesa di San Francesco d'Assisi al Vomero</h3>
-            <dl class="calendar-meta">
-              <div>
-                <dt>Data</dt>
-                <dd><time datetime="2027-10-09T15:00:00+02:00">Sabato 9 ottobre 2027</time></dd>
-              </div>
-              <div>
-                <dt>Ora</dt>
-                <dd>15:00 – 16:15</dd>
-              </div>
-              <div>
-                <dt>Fuso orario</dt>
-                <dd>Europe/Rome (CEST, UTC+2)</dd>
-              </div>
-              <div>
-                <dt>Luogo</dt>
-                <dd>Via Luca Giordano, 2 · 80127 Napoli (NA)</dd>
-              </div>
-            </dl>
-            <p class="calendar-note">L'orario di fine (16:15) corrisponde all'inizio della passeggiata verso Palazzo Belvedere, come nel programma.</p>
-            <div class="calendar-actions">
-              <a class="btn btn-outline btn-sm" data-calendar-action="google" data-event-id="cerimonia" target="_blank" rel="noopener noreferrer">Google Calendar</a>
-              <button type="button" class="btn btn-outline btn-sm" data-calendar-action="apple" data-event-id="cerimonia">Apple Calendar</button>
-              <a class="btn btn-outline btn-sm" data-calendar-action="outlook" data-event-id="cerimonia" target="_blank" rel="noopener noreferrer">Outlook</a>
-              <button type="button" class="btn btn-primary btn-sm" data-calendar-action="ics" data-event-id="cerimonia">Scarica ICS</button>
-            </div>
-          </article>
-
-          <article class="calendar-card reveal" data-event-id="ricevimento">
-            <p class="calendar-kind">Ricevimento</p>
-            <h3>Palazzo Belvedere</h3>
-            <dl class="calendar-meta">
-              <div>
-                <dt>Data</dt>
-                <dd><time datetime="2027-10-09T17:00:00+02:00">Sabato 9 ottobre 2027</time></dd>
-              </div>
-              <div>
-                <dt>Ora</dt>
-                <dd>17:00 · fine da confermare</dd>
-              </div>
-              <div>
-                <dt>Fuso orario</dt>
-                <dd>Europe/Rome (CEST, UTC+2)</dd>
-              </div>
-              <div>
-                <dt>Luogo</dt>
-                <dd>Via Aniello Falcone, 122 · 80127 Napoli (NA)</dd>
-              </div>
-            </dl>
-            <p class="calendar-note calendar-placeholder">Orario di fine: <mark class="placeholder">[ORARIO DI FINE RICEVIMENTO]</mark>. Non è indicato nel programma: va compilato in <code>js/events-config.js</code>.</p>
-            <div class="calendar-actions">
-              <a class="btn btn-outline btn-sm" data-calendar-action="google" data-event-id="ricevimento" target="_blank" rel="noopener noreferrer">Google Calendar</a>
-              <button type="button" class="btn btn-outline btn-sm" data-calendar-action="apple" data-event-id="ricevimento">Apple Calendar</button>
-              <a class="btn btn-outline btn-sm" data-calendar-action="outlook" data-event-id="ricevimento" target="_blank" rel="noopener noreferrer">Outlook</a>
-              <button type="button" class="btn btn-primary btn-sm" data-calendar-action="ics" data-event-id="ricevimento">Scarica ICS</button>
-            </div>
-          </article>
+        <div class="calendar-actions reveal">
+          <a class="btn btn-outline" data-calendar-action="google" target="_blank" rel="noopener noreferrer">Google Calendar</a>
+          <button type="button" class="btn btn-primary" data-calendar-action="apple">Apple Calendar</button>
         </div>
 
         <p class="calendar-status" id="calendarStatus" role="status" aria-live="polite"></p>
