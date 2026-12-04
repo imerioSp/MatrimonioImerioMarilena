@@ -1,4 +1,4 @@
-import { RATE_LIMIT } from "./constants.js";
+import { RATE_LIMIT, ADMIN_RATE_LIMIT } from "./constants.js";
 
 const hits = new Map();
 
@@ -14,16 +14,20 @@ function clientIp(req) {
  * Rate limit in memoria del processo: semplice, sufficiente per un modulo
  * di nozze a basso traffico (su Hobby ogni istanza ha la propria mappa).
  */
-export function checkRateLimit(req) {
-  const ip = clientIp(req);
+export function checkRateLimit(req, options = {}) {
+  const bucket = options.bucket || "rsvp";
+  const max = options.max || (bucket === "admin" ? ADMIN_RATE_LIMIT.max : RATE_LIMIT.max);
+  const windowMs =
+    options.windowMs || (bucket === "admin" ? ADMIN_RATE_LIMIT.windowMs : RATE_LIMIT.windowMs);
+  const key = `${clientIp(req)}:${bucket}`;
   const now = Date.now();
-  const windowStart = now - RATE_LIMIT.windowMs;
-  const recent = (hits.get(ip) || []).filter((ts) => ts > windowStart);
-  if (recent.length >= RATE_LIMIT.max) {
-    const retryMs = recent[0] + RATE_LIMIT.windowMs - now;
+  const windowStart = now - windowMs;
+  const recent = (hits.get(key) || []).filter((ts) => ts > windowStart);
+  if (recent.length >= max) {
+    const retryMs = recent[0] + windowMs - now;
     return { ok: false, retryAfterSec: Math.max(1, Math.ceil(retryMs / 1000)) };
   }
   recent.push(now);
-  hits.set(ip, recent);
+  hits.set(key, recent);
   return { ok: true };
 }

@@ -5,7 +5,9 @@ Funzioni serverless per salvare le conferme del modulo in un file Excel privato 
 ## Endpoint
 
 - `POST /api/rsvp` — riceve la conferma (CORS solo da `https://imeriosp.github.io`)
-- `GET /api/rsvp-export?token=...` — scarica il file Excel; richiede `EXPORT_TOKEN`
+- `GET /api/rsvp-export` — scarica il file Excel (query `token` oppure `Authorization: Bearer`)
+- `GET /admin` — pagina riservata per consultare ed eliminare le conferme (il codice sta in sessionStorage)
+- `GET /api/rsvp-admin` e `DELETE /api/rsvp-admin?id=...` — elenco ed eliminazione, con Bearer token
 
 ## Test in locale
 
