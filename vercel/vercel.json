@@ -1,11 +1,32 @@
 {
   "framework": null,
+  "rewrites": [
+    {
+      "source": "/admin",
+      "destination": "/api/admin"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/admin",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-store, no-cache, must-revalidate" },
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    }
+  ],
   "functions": {
     "api/rsvp.js": {
       "maxDuration": 20
     },
     "api/rsvp-export.js": {
       "maxDuration": 15
+    },
+    "api/rsvp-admin.js": {
+      "maxDuration": 20
+    },
+    "api/admin.js": {
+      "maxDuration": 10
     }
   }
 }

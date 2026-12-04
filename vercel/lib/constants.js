@@ -34,5 +34,10 @@ export const RATE_LIMIT = {
   max: 5
 };
 
+export const ADMIN_RATE_LIMIT = {
+  windowMs: 10 * 60 * 1000,
+  max: 40
+};
+
 export const BLOB_JSON_PATH = "rsvp/submissions.json";
 export const BLOB_XLSX_PATH = "rsvp/rsvp-matrimonio.xlsx";
