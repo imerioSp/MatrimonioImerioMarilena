@@ -18,6 +18,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initLocationMedia();
   initTravelTabs();
   if (typeof initRsvpForm === "function") initRsvpForm();
+  if (typeof initCalendarSection === "function") initCalendarSection();
   initMobileCta();
   if (typeof initRsvpA11y === "function") initRsvpA11y();
   initLazyMaps();
