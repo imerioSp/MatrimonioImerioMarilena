@@ -7,6 +7,7 @@ function aggregateStats(rsvps) {
     accompagnatori: 0,
     declinati: 0,
     in_attesa: 0,
+    scaduti: 0,
     totale_teste: 0,
     preferenze_alimentari_per_categoria: {},
     allergie_per_categoria: {},
@@ -27,7 +28,11 @@ function aggregateStats(rsvps) {
         stats.declinati++;
         break;
       case 'in_attesa':
+      case 'waiting':
         stats.in_attesa++;
+        break;
+      case 'scaduto':
+        stats.scaduti++;
         break;
     }
 
@@ -55,6 +60,10 @@ function aggregateStats(rsvps) {
   }
 
   stats.totale_teste = stats.confermati + stats.accompagnatori;
+  stats.totale_rsvp = rsvps.length;
+  stats.tasso_risposta = rsvps.length > 0
+    ? Number(((stats.confermati + stats.declinati) / rsvps.length).toFixed(4))
+    : 0;
   stats.preferenze_alimentari_per_categoria = prefMap;
   stats.allergie_per_categoria = allergieMap;
 
