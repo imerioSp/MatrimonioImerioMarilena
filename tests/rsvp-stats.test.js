@@ -1,4 +1,4 @@
-const { describe, it, before, after, mock } = require('node:test');
+const { describe, it, before, after } = require('node:test');
 const assert = require('node:assert');
 const fs = require('fs').promises;
 const path = require('path');

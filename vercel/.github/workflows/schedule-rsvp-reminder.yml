@@ -1,0 +1,62 @@
+name: RSVP Reminder Scheduler
+
+# Job schedulato per l'invio dei promemoria RSVP.
+# Idempotenza e cooldown (7 giorni) sono garantiti dalla logica applicativa
+# (lib/storage.js registra last_sent_reminder); una riesecuzione del workflow
+# non deve produrre invii duplicati.
+
+on:
+  schedule:
+    # Ogni giorno alle 08:00 UTC.
+    - cron: "0 8 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rsvp-reminder
+  cancel-in-progress: false
+
+jobs:
+  remind:
+    name: Invia promemoria RSVP
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # Valori non segreti gestiti come repository variables.
+      RSVP_BASE_URL: ${{ vars.RSVP_BASE_URL }}
+      RSVP_REMINDER_COOLDOWN_DAYS: ${{ vars.RSVP_REMINDER_COOLDOWN_DAYS }}
+      RSVP_CAPACITY: ${{ vars.RSVP_CAPACITY }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci --no-audit --no-fund
+          else
+            npm install --no-audit --no-fund
+          fi
+
+      - name: Valida configurazione
+        run: |
+          set -euo pipefail
+          : "${RSVP_BASE_URL:?RSVP_BASE_URL non configurata}"
+          : "${RSVP_REMINDER_COOLDOWN_DAYS:=7}"
+          : "${RSVP_CAPACITY:?RSVP_CAPACITY non configurata}"
+          echo "Configurazione RSVP valida (cooldown=${RSVP_REMINDER_COOLDOWN_DAYS} giorni)."
+
+      - name: Esegui job promemoria RSVP
+        # I segreti sono risolti a runtime da GitHub Secrets: nessun valore
+        # in chiaro nel repository. Nessuna chiamata a servizi AI a pagamento.
+        env:
+          MAIL_API_KEY: ${{ secrets.MAIL_API_KEY }}
+          STORAGE_URL: ${{ secrets.STORAGE_URL }}
+        run: node scripts/rsvp-reminder.js
