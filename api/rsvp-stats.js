@@ -17,21 +17,26 @@ function aggregateStats(rsvps) {
 
   const prefMap = {};
   const allergieMap = {};
+  const getStatus = (rsvp) => rsvp.response_status || rsvp.stato;
 
   for (const r of rsvps) {
-    switch (r.stato) {
+    switch (getStatus(r)) {
       case 'confermato':
+      case 'confirmed':
         stats.confermati++;
         stats.accompagnatori += r.accompagnatori || 0;
         break;
       case 'declinato':
+      case 'declined':
         stats.declinati++;
         break;
+      case 'pending':
       case 'in_attesa':
       case 'waiting':
         stats.in_attesa++;
         break;
       case 'scaduto':
+      case 'expired':
         stats.scaduti++;
         break;
     }
