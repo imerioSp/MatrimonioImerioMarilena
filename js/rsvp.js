@@ -362,7 +362,9 @@ function initRsvpForm() {
         } else {
           resultKind = "error";
           setStatus(
-            "Non siamo riusciti a registrare la conferma. Riprovate tra poco: se continua a non funzionare, copiate il riepilogo e inviatelo con i pulsanti qui sotto."
+            data.error ||
+              data.message ||
+              "Non siamo riusciti a registrare la conferma. Riprovate tra poco: se continua a non funzionare, copiate il riepilogo e inviatelo con i pulsanti qui sotto."
           );
           unlockSubmit("Riprova a inviare la conferma");
         }
