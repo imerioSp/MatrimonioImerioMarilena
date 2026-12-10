@@ -39,13 +39,16 @@ function initCalendarSection() {
 
   root.querySelectorAll("[data-calendar-action]").forEach((control) => {
     const action = control.getAttribute("data-calendar-action");
-    if (action === "google") {
+    if (action === "google" && !control.getAttribute("href")) {
       control.setAttribute("href", WeddingIcs.googleTemplateUrl(event));
     }
 
     control.addEventListener("click", (e) => {
       if (action === "google") {
-        control.setAttribute("href", WeddingIcs.googleTemplateUrl(event));
+        // L'href statico in index.html resta la fonte principale; qui solo fallback.
+        if (!control.getAttribute("href")) {
+          control.setAttribute("href", WeddingIcs.googleTemplateUrl(event));
+        }
         announce("Apro il modello di Google Calendar per il matrimonio.");
         return;
       }

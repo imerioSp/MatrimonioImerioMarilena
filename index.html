@@ -26,8 +26,11 @@
   <link rel="stylesheet" href="./css/fonts.css" />
 
   <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/a11y.css" />
 </head>
 <body>
+
+  <a class="skip-link" href="#top">Salta al contenuto</a>
 
   <!-- Navigazione fissa -->
   <header class="site-header" id="siteHeader">
@@ -57,7 +60,7 @@
   </header>
 
   <!-- Hero ispirata alla partecipazione in carta cotone -->
-  <main id="top">
+  <main id="top" tabindex="-1">
     <section class="hero">
       <div class="hero-ribbon-top" aria-hidden="true"></div>
 
@@ -107,19 +110,20 @@
             <a href="#location" class="btn btn-outline">Scopri le location</a>
           </div>
 
-          <!-- Countdown live -->
-          <div class="countdown" id="countdown" aria-label="Conto alla rovescia al matrimonio">
-            <div class="count-box">
+          <!-- Countdown live: i numeri sono decorativi, lo screen reader legge una sola frase -->
+          <div class="countdown" id="countdown">
+            <p class="sr-only" id="countdownText">Conto alla rovescia al matrimonio di Imerio e Marilena: 9 ottobre 2027, ore 15, Napoli. Qui sopra trovate i giorni, le ore e i minuti che mancano.</p>
+            <div class="count-box" aria-hidden="true">
               <span class="count-num" id="cdDays">--</span>
               <span class="count-label">Giorni</span>
             </div>
             <div class="count-sep" aria-hidden="true">·</div>
-            <div class="count-box">
+            <div class="count-box" aria-hidden="true">
               <span class="count-num" id="cdHours">--</span>
               <span class="count-label">Ore</span>
             </div>
             <div class="count-sep" aria-hidden="true">·</div>
-            <div class="count-box">
+            <div class="count-box" aria-hidden="true">
               <span class="count-num" id="cdMinutes">--</span>
               <span class="count-label">Minuti</span>
             </div>
@@ -145,18 +149,18 @@
     </div>
 
     <!-- Programma della Giornata -->
-    <section class="section section-tinted" id="programma">
+    <section class="section section-tinted" id="programma" aria-labelledby="programma-title">
       <div class="container">
         <div class="section-header reveal">
           <p class="section-kicker">Il nostro weekend</p>
-          <h2 class="section-title">Il programma</h2>
+          <h2 class="section-title" id="programma-title">Il programma</h2>
           <p class="section-lead">
             Dall'accoglienza degli ospiti fino al tramonto sul Golfo di Napoli: ecco i momenti che vivremo insieme.
           </p>
         </div>
 
-        <ol class="timeline reveal" role="list" aria-label="Programma giornata">
-          <li class="timeline-item" role="listitem">
+        <ol class="timeline reveal" aria-label="Programma giornata">
+          <li class="timeline-item">
             <div class="timeline-time"><time datetime="2027-10-08T15:00">Venerdì 8 ottobre · 15:00</time></div>
             <div class="timeline-dot"></div>
             <div class="timeline-content">
@@ -170,7 +174,7 @@
             </div>
           </li>
 
-          <li class="timeline-item" role="listitem">
+          <li class="timeline-item">
             <div class="timeline-time"><time datetime="2027-10-09T14:30">Sabato 9 ottobre · 14:30</time></div>
             <div class="timeline-dot timeline-dot-gold"></div>
             <div class="timeline-content">
@@ -184,7 +188,7 @@
             </div>
           </li>
 
-          <li class="timeline-item" role="listitem">
+          <li class="timeline-item">
             <div class="timeline-time"><time datetime="2027-10-09T15:00">Sabato 9 ottobre · 15:00</time></div>
             <div class="timeline-dot timeline-dot-gold"></div>
             <div class="timeline-content">
@@ -198,7 +202,7 @@
             </div>
           </li>
 
-          <li class="timeline-item" role="listitem">
+          <li class="timeline-item">
             <div class="timeline-time"><time datetime="2027-10-09T16:15">Sabato 9 ottobre · 16:15</time></div>
             <div class="timeline-dot"></div>
             <div class="timeline-content">
@@ -212,7 +216,7 @@
             </div>
           </li>
 
-          <li class="timeline-item" role="listitem">
+          <li class="timeline-item">
             <div class="timeline-time"><time datetime="2027-10-09T17:00">Sabato 9 ottobre · 17:00</time></div>
             <div class="timeline-dot timeline-dot-gold"></div>
             <div class="timeline-content">
@@ -230,11 +234,11 @@
     </section>
 
     <!-- Location Cerimonia & Ricevimento -->
-    <section class="section" id="location">
+    <section class="section" id="location" aria-labelledby="location-title">
       <div class="container">
         <div class="section-header reveal">
           <p class="section-kicker">I luoghi del cuore</p>
-          <h2 class="section-title">Cerimonia &amp; Ricevimento</h2>
+          <h2 class="section-title" id="location-title">Cerimonia &amp; Ricevimento</h2>
           <p class="section-lead">
             Entrambe le location si trovano sulla collina del Vomero, a pochi passi l'una dall'altra (circa 3 minuti a piedi).
           </p>
@@ -307,12 +311,12 @@
     </section>
 
     <!-- Ospitalità per ospiti -->
-    <section class="section section-tinted" id="ospitalita">
+    <section class="section section-tinted" id="ospitalita" aria-labelledby="ospitalita-title">
       <div class="container">
         <div class="hospitality-card reveal" data-location="chiostro">
           <div class="hospitality-info">
             <p class="section-kicker">Per chi viene da fuori</p>
-            <h2 class="section-title left">Ospitalità al Chiostro San Francesco</h2>
+            <h2 class="section-title left" id="ospitalita-title">Ospitalità al Chiostro San Francesco</h2>
             <p class="hospitality-dates">Venerdì 8 – domenica 10 ottobre 2027</p>
             <p>
               Per rendere il vostro soggiorno comodo e rilassante, abbiamo riservato l'ospitalità presso il
@@ -353,11 +357,11 @@
     </section>
 
     <!-- Come Arrivare -->
-    <section class="section" id="come-arrivare">
+    <section class="section" id="come-arrivare" aria-labelledby="come-arrivare-title">
       <div class="container">
         <div class="section-header reveal">
           <p class="section-kicker">Informazioni pratiche</p>
-          <h2 class="section-title">Come arrivare e spostarsi</h2>
+          <h2 class="section-title" id="come-arrivare-title">Come arrivare e spostarsi</h2>
           <p class="section-lead">
             Tutte le indicazioni per raggiungere comodamente il Vomero e spostarsi dalla cerimonia al ricevimento.
           </p>
@@ -365,14 +369,14 @@
 
         <div class="travel-box reveal">
           <div class="travel-tabs" role="tablist" aria-label="Come arrivare">
-            <button type="button" class="travel-tab active" data-travel="treno">In treno</button>
-            <button type="button" class="travel-tab" data-travel="aereo">In aereo</button>
-            <button type="button" class="travel-tab" data-travel="auto">In auto e parcheggi</button>
-            <button type="button" class="travel-tab" data-travel="spostamento">Chiesa → Ricevimento</button>
+            <button type="button" class="travel-tab active" id="travel-tab-treno" role="tab" aria-selected="true" aria-controls="travel-treno" data-travel="treno">In treno</button>
+            <button type="button" class="travel-tab" id="travel-tab-aereo" role="tab" aria-selected="false" aria-controls="travel-aereo" tabindex="-1" data-travel="aereo">In aereo</button>
+            <button type="button" class="travel-tab" id="travel-tab-auto" role="tab" aria-selected="false" aria-controls="travel-auto" tabindex="-1" data-travel="auto">In auto e parcheggi</button>
+            <button type="button" class="travel-tab" id="travel-tab-spostamento" role="tab" aria-selected="false" aria-controls="travel-spostamento" tabindex="-1" data-travel="spostamento">Chiesa → Ricevimento</button>
           </div>
 
           <div class="travel-panels">
-            <div class="travel-panel active" id="travel-treno">
+            <div class="travel-panel active" id="travel-treno" role="tabpanel" aria-labelledby="travel-tab-treno" tabindex="0">
               <h3>Da Napoli Centrale / Piazza Garibaldi</h3>
               <ul>
                 <li><strong>Metropolitana Linea 1:</strong> scendere alla fermata <strong>Vanvitelli</strong> (circa 18 minuti). Dalla stazione si raggiunge Via Luca Giordano 2 con una passeggiata pianeggiante di 6–7 minuti.</li>
@@ -380,7 +384,7 @@
               </ul>
             </div>
 
-            <div class="travel-panel" id="travel-aereo">
+            <div class="travel-panel" id="travel-aereo" role="tabpanel" aria-labelledby="travel-tab-aereo" tabindex="0">
               <h3>Dall'aeroporto di Napoli Capodichino (NAP)</h3>
               <ul>
                 <li><strong>Taxi diretto:</strong> l'opzione più comoda per il Vomero (circa 20–30 minuti via Tangenziale, uscita Vomero).</li>
@@ -388,7 +392,7 @@
               </ul>
             </div>
 
-            <div class="travel-panel" id="travel-auto">
+            <div class="travel-panel" id="travel-auto" role="tabpanel" aria-labelledby="travel-tab-auto" tabindex="0">
               <h3>In auto e parcheggi al Vomero</h3>
               <ul>
                 <li><strong>Tangenziale di Napoli (A56):</strong> prendere l'uscita <strong>Vomero</strong> (Via Cilea / Via Caldieri) e proseguire verso Piazza Vanvitelli / Via Luca Giordano.</li>
@@ -397,7 +401,7 @@
               </ul>
             </div>
 
-            <div class="travel-panel" id="travel-spostamento">
+            <div class="travel-panel" id="travel-spostamento" role="tabpanel" aria-labelledby="travel-tab-spostamento" tabindex="0">
               <h3>Dalla Chiesa a Palazzo Belvedere</h3>
               <ul>
                 <li><strong>Distanza:</strong> a pochi passi (circa <strong>3 minuti a piedi</strong>).</li>
@@ -410,11 +414,11 @@
     </section>
 
     <!-- Calendario: un solo evento, Google Calendar o file ICS per Apple -->
-    <section class="section" id="calendario">
+    <section class="section" id="calendario" aria-labelledby="calendario-title">
       <div class="container">
         <div class="section-header reveal">
           <p class="section-kicker">Salva la data</p>
-          <h2 class="section-title">Aggiungi al calendario</h2>
+          <h2 class="section-title" id="calendario-title">Aggiungi al calendario</h2>
           <p class="section-lead">
             Qui trovi data, ora, fuso orario e luogo di cerimonia e ricevimento.
             Scegli Google Calendar oppure Apple Calendar.
@@ -423,7 +427,7 @@
         </div>
 
         <div class="calendar-actions reveal">
-          <a class="btn btn-outline" data-calendar-action="google" target="_blank" rel="noopener noreferrer">Google Calendar</a>
+          <a class="btn btn-outline" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Matrimonio+di+Imerio+e+Marilena&amp;dates=20271009T145000%2F20271009T161500&amp;ctz=Europe%2FRome&amp;details=Cerimonia+nuziale+di+Imerio+e+Marilena.%0AVi+chiediamo+di+prendere+posto+entro+le+14%3A50.%0AChiesa+di+San+Francesco+d%27Assisi+al+Vomero%2C+Via+Luca+Giordano%2C+2%2C+80127+Napoli.%0ARicevimento+a+Palazzo+Belvedere%2C+Via+Aniello+Falcone%2C+122%2C+80127+Napoli.%0ADimora+storica+con+terrazze+panoramiche+sul+Golfo+di+Napoli.&amp;location=Chiesa+di+San+Francesco+d%27Assisi+al+Vomero%2C+Via+Luca+Giordano%2C+2%2C+80127+Napoli" data-calendar-action="google" target="_blank" rel="noopener noreferrer">Google Calendar</a>
           <button type="button" class="btn btn-primary" data-calendar-action="apple">Apple Calendar</button>
         </div>
 
@@ -432,11 +436,11 @@
     </section>
 
     <!-- Modulo RSVP -->
-    <section class="section section-tinted" id="rsvp">
+    <section class="section section-tinted" id="rsvp" aria-labelledby="rsvp-title">
       <div class="container">
         <div class="section-header reveal">
           <p class="section-kicker">Vi aspettiamo</p>
-          <h2 class="section-title">Conferma la tua presenza</h2>
+          <h2 class="section-title" id="rsvp-title">Conferma la tua presenza</h2>
           <p class="section-lead">
             Vi chiediamo di confermare entro il <mark class="placeholder">[DATA]</mark>: bastano due minuti. Alla fine potrete copiare il riepilogo della vostra conferma.
           </p>
@@ -447,10 +451,15 @@
 
         <div class="rsvp-card reveal">
           <form id="rsvpForm" novalidate>
+            <div class="form-errors" id="formErrors" role="alert" tabindex="-1" hidden></div>
+            <p class="form-required-note">
+              I campi contrassegnati con * sono obbligatori. I vostri dati servono solo agli sposi per organizzare la festa.
+            </p>
             <div class="form-grid">
               <div class="form-group full">
                 <label for="guestName">Nome e cognome (o famiglia) *</label>
-                <input type="text" id="guestName" name="guestName" placeholder="Es. Marco Rossi e Giulia Bianchi" required aria-describedby="formStatus" autocomplete="name" />
+                <input type="text" id="guestName" name="guestName" placeholder="Es. Marco Rossi e Giulia Bianchi" required aria-describedby="guestNameError" autocomplete="name" />
+                <p class="field-error" id="guestNameError" hidden></p>
               </div>
 
               <div class="hp-field" aria-hidden="true">
@@ -458,25 +467,26 @@
                 <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
               </div>
 
-              <fieldset class="form-group full">
+              <fieldset class="form-group full" id="attendanceFieldset" aria-describedby="attendanceError">
                 <legend class="field-label">Parteciperete? *</legend>
                 <div class="radio-pills">
                   <label class="pill-option">
-                    <input type="radio" name="attendance" value="Sì, ci sarò" checked />
-                    <span>Con grande gioia, ci saremo</span>
+                    <input type="radio" name="attendance" value="Sì, ci sarò" />
+                    <span>Sì, ci sarò</span>
                   </label>
                   <label class="pill-option">
                     <input type="radio" name="attendance" value="No, purtroppo non potrò" />
-                    <span>Purtroppo non potremo partecipare</span>
+                    <span>No, purtroppo non potrò</span>
                   </label>
                 </div>
+                <p class="field-error" id="attendanceError" hidden></p>
               </fieldset>
 
-              <div class="attendance-details full" id="attendanceDetails">
+              <div class="attendance-details full hidden" id="attendanceDetails">
                 <div class="form-grid">
                   <div class="form-group">
-                    <label for="adultsCount">Numero adulti</label>
-                    <select id="adultsCount" name="adultsCount">
+                    <label for="adultsCount">Numero adulti (voi compresi)</label>
+                    <select id="adultsCount" name="adultsCount" aria-describedby="adultsCountError">
                       <option value="1" selected>1 adulto</option>
                       <option value="2">2 adulti</option>
                       <option value="3">3 adulti</option>
@@ -484,6 +494,7 @@
                       <option value="5">5 adulti</option>
                       <option value="6">6 adulti</option>
                     </select>
+                    <p class="field-error" id="adultsCountError" hidden></p>
                   </div>
 
                   <div class="form-group">
@@ -545,15 +556,15 @@
             </div>
 
             <div class="form-submit-row">
-              <button type="submit" class="btn btn-primary btn-lg">Prepara e invia la conferma</button>
+              <button type="submit" class="btn btn-primary btn-lg" id="rsvpSubmit">Invia la conferma</button>
               <p class="form-hint" id="formStatus" role="status" aria-live="polite"></p>
             </div>
           </form>
 
-          <div class="rsvp-result hidden" id="rsvpResult">
-            <div class="result-badge">✓ Riepilogo pronto da inviare</div>
-            <h3>Grazie di cuore!</h3>
-            <p class="result-intro">
+          <div class="rsvp-result hidden" id="rsvpResult" tabindex="-1" aria-labelledby="rsvpResultTitle">
+            <div class="result-badge" id="rsvpResultBadge">✓ Riepilogo pronto da inviare</div>
+            <h3 id="rsvpResultTitle" tabindex="-1">Grazie di cuore!</h3>
+            <p class="result-intro" id="rsvpResultIntro">
               Il riepilogo è pronto: potete copiarlo con il pulsante qui sotto.
             </p>
             <pre class="summary-preview" id="summaryPreview"></pre>
@@ -568,11 +579,11 @@
     </section>
 
     <!-- Regalo -->
-    <section class="section" id="regalo">
+    <section class="section" id="regalo" aria-labelledby="regalo-title">
       <div class="container narrow">
         <div class="section-header reveal">
           <p class="section-kicker">Lista nozze</p>
-          <h2 class="section-title">Un pensiero per noi</h2>
+          <h2 class="section-title" id="regalo-title">Un pensiero per noi</h2>
         </div>
 
         <div class="gift-card reveal">
@@ -584,11 +595,11 @@
     </section>
 
     <!-- FAQ -->
-    <section class="section section-tinted" id="faq">
+    <section class="section section-tinted" id="faq" aria-labelledby="faq-title">
       <div class="container narrow">
         <div class="section-header reveal">
           <p class="section-kicker">Domande frequenti</p>
-          <h2 class="section-title">Piccoli dettagli utili</h2>
+          <h2 class="section-title" id="faq-title">Piccoli dettagli utili</h2>
         </div>
 
         <div class="faq-list reveal">
@@ -628,13 +639,6 @@
           </details>
 
           <details class="faq-item">
-            <summary>Le location sono accessibili?</summary>
-            <p>
-              <mark class="placeholder">[ACCESSIBILITÀ: gradini, ascensori, accesso in sedia a rotelle in chiesa, al Palazzo e al Chiostro]</mark>
-            </p>
-          </details>
-
-          <details class="faq-item">
             <summary>Possiamo fare foto e pubblicarle sui social?</summary>
             <p>
               <mark class="placeholder">[FOTO E SOCIAL: foto durante la cerimonia sì/no, hashtag, condivisione sui social]</mark>
@@ -659,7 +663,7 @@
   <!-- Footer -->
   <footer class="site-footer">
     <div class="container footer-inner">
-      <img src="./assets/img/logo-im.png" alt="Monogramma IM" class="footer-logo" width="335" height="255" />
+      <img src="./assets/img/logo-im.png" alt="" class="footer-logo" width="335" height="255" />
       <p class="footer-names">Imerio &amp; Marilena</p>
       <p class="footer-date">9 ottobre 2027 · Napoli</p>
 
