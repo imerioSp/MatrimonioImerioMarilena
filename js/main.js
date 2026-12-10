@@ -2,6 +2,10 @@
  * Matrimonio Imerio & Marilena · 9 Ottobre 2027
  * Configurazione centrale e interazioni della pagina
  */
+// Segna che JS è attivo: le animazioni .reveal partono solo con questa classe,
+// così senza JS i contenuti restano visibili.
+document.documentElement.classList.add("js");
+
 const CONFIG = {
   weddingDateISO: "2027-10-09T15:00:00+02:00",
   whatsappNumber: "",
@@ -42,16 +46,29 @@ function initHeaderAndMenu() {
   });
 
   if (toggle && nav) {
-    toggle.addEventListener("click", () => {
-      const open = nav.classList.toggle("open");
+    const setMenu = (open) => {
+      nav.classList.toggle("open", open);
       toggle.setAttribute("aria-expanded", String(open));
-    });
+      toggle.setAttribute("aria-label", open ? "Chiudi menu" : "Apri menu");
+    };
+
+    toggle.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
 
     nav.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        nav.classList.remove("open");
-        toggle.setAttribute("aria-expanded", "false");
-      });
+      link.addEventListener("click", () => setMenu(false));
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && nav.classList.contains("open")) {
+        setMenu(false);
+        toggle.focus();
+      }
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!nav.classList.contains("open")) return;
+      if (nav.contains(e.target) || toggle.contains(e.target)) return;
+      setMenu(false);
     });
   }
 }
@@ -62,7 +79,6 @@ function initCountdown() {
   const daysEl = document.getElementById("cdDays");
   const hoursEl = document.getElementById("cdHours");
   const minsEl = document.getElementById("cdMinutes");
-  const secsEl = document.getElementById("cdSeconds");
 
   function update() {
     const diff = target - Date.now();
@@ -70,23 +86,20 @@ function initCountdown() {
       daysEl.textContent = "0";
       hoursEl.textContent = "00";
       minsEl.textContent = "00";
-      secsEl.textContent = "00";
       return;
     }
 
     const days = Math.floor(diff / (1000 * 60 * 60 * 24));
     const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
     const mins = Math.floor((diff / (1000 * 60)) % 60);
-    const secs = Math.floor((diff / 1000) % 60);
 
     daysEl.textContent = String(days);
     hoursEl.textContent = String(hours).padStart(2, "0");
     minsEl.textContent = String(mins).padStart(2, "0");
-    secsEl.textContent = String(secs).padStart(2, "0");
   }
 
   update();
-  setInterval(update, 1000);
+  setInterval(update, 60000);
 }
 
 /* 3. Animazione comparsa allo scorrimento */
