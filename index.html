@@ -46,9 +46,9 @@
       <nav class="site-nav" id="siteNav" aria-label="Navigazione principale">
         <a href="#programma">Programma</a>
         <a href="#location">Location</a>
-        <a href="#calendario">Calendario</a>
         <a href="#ospitalita">Ospitalità</a>
         <a href="#come-arrivare">Come arrivare</a>
+        <a href="#calendario">Calendario</a>
         <a href="#regalo">Regalo</a>
         <a href="#faq">FAQ &amp; Info</a>
         <a href="#rsvp" class="nav-cta">Conferma RSVP</a>
@@ -123,18 +123,16 @@
               <span class="count-num" id="cdMinutes">--</span>
               <span class="count-label">Minuti</span>
             </div>
-            <div class="count-sep" aria-hidden="true">·</div>
-            <div class="count-box">
-              <span class="count-num" id="cdSeconds">--</span>
-              <span class="count-label">Secondi</span>
-            </div>
           </div>
 
-          <p class="hero-story">
-            A volte le storie più belle iniziano senza essere programmate.<br><br>
-            Era luglio 2018, a Milano, e quello che sembrava un semplice compleanno tra amici si è trasformato, senza che lo sapessimo, nell'inizio di qualcosa di davvero speciale.<br><br>
-            Una serata qualunque, un incontro inaspettato e l'inizio di una storia che oggi ci porta fin qui.
-          </p>
+          <details class="hero-story-details">
+            <summary>La nostra storia</summary>
+            <div class="hero-story">
+              <p>A volte le storie più belle iniziano senza essere programmate.</p>
+              <p>Era luglio 2018, a Milano, e quello che sembrava un semplice compleanno tra amici si è trasformato, senza che lo sapessimo, nell'inizio di qualcosa di davvero speciale.</p>
+              <p>Una serata qualunque, un incontro inaspettato e l'inizio di una storia che oggi ci porta fin qui.</p>
+            </div>
+          </details>
         </div>
       </div>
     </section>
@@ -246,10 +244,6 @@
           <!-- Card Chiesa -->
           <article class="location-card reveal" data-location="chiesa">
             <div class="location-media">
-              <div class="media-tabs" role="tablist" aria-label="Visualizzazione Chiesa">
-                <button type="button" class="media-tab active" data-target="map">Mappa</button>
-              </div>
-
               <div class="media-panel active" data-panel="map">
                 <div class="map-lazy" data-map-src="https://maps.google.com/maps?q=Chiesa+di+San+Francesco+d'Assisi+al+Vomero,+Via+Luca+Giordano+2,+Napoli&t=&z=16&ie=UTF8&iwloc=&output=embed" data-map-title="Mappa Chiesa di San Francesco d'Assisi al Vomero">
                   <button type="button" class="map-load">
@@ -281,10 +275,6 @@
           <!-- Card Ricevimento -->
           <article class="location-card reveal" data-location="palazzo">
             <div class="location-media">
-              <div class="media-tabs" role="tablist" aria-label="Visualizzazione Palazzo Belvedere">
-                <button type="button" class="media-tab active" data-target="map">Mappa</button>
-              </div>
-
               <div class="media-panel active" data-panel="map">
                 <div class="map-lazy" data-map-src="https://maps.google.com/maps?q=Palazzo+Belvedere,+Via+Aniello+Falcone+122,+Napoli&t=&z=16&ie=UTF8&iwloc=&output=embed" data-map-title="Mappa Palazzo Belvedere Napoli">
                   <button type="button" class="map-load">
@@ -346,10 +336,6 @@
           </div>
 
           <div class="hospitality-media">
-            <div class="media-tabs" role="tablist" aria-label="Visualizzazione Chiostro San Francesco">
-              <button type="button" class="media-tab active" data-target="map">Mappa</button>
-            </div>
-
             <div class="media-panel active" data-panel="map">
               <div class="map-lazy" data-map-src="https://maps.google.com/maps?q=Chiostro+San+Francesco,+Via+Luca+Giordano+2,+Napoli&t=&z=16&ie=UTF8&iwloc=&output=embed" data-map-title="Mappa Chiostro San Francesco Napoli">
                 <button type="button" class="map-load">
@@ -491,8 +477,8 @@
                   <div class="form-group">
                     <label for="adultsCount">Numero adulti</label>
                     <select id="adultsCount" name="adultsCount">
-                      <option value="1">1 adulto</option>
-                      <option value="2" selected>2 adulti</option>
+                      <option value="1" selected>1 adulto</option>
+                      <option value="2">2 adulti</option>
                       <option value="3">3 adulti</option>
                       <option value="4">4 adulti</option>
                       <option value="5">5 adulti</option>
