@@ -39,7 +39,7 @@ function initCalendarSection() {
 
   root.querySelectorAll("[data-calendar-action]").forEach((control) => {
     const action = control.getAttribute("data-calendar-action");
-    if (action === "google" && !control.getAttribute("href")) {
+    if (action === "google") {
       control.setAttribute("href", WeddingIcs.googleTemplateUrl(event));
     }
 
