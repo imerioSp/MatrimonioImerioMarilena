@@ -45,7 +45,8 @@ function initCalendarSection() {
 
     control.addEventListener("click", (e) => {
       if (action === "google") {
-        // L'href statico in index.html resta la fonte principale; qui solo fallback.
+        // Senza JS resta l'href statico in index.html; con JS lo riallineiamo ai
+        // dati all'init, quindi qui è solo l'ultima riserva se manca del tutto.
         if (!control.getAttribute("href")) {
           control.setAttribute("href", WeddingIcs.googleTemplateUrl(event));
         }
