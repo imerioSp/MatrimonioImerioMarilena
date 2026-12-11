@@ -40,12 +40,15 @@ function initCalendarSection() {
   root.querySelectorAll("[data-calendar-action]").forEach((control) => {
     const action = control.getAttribute("data-calendar-action");
     if (action === "google") {
+      // All'init l'href statico di index.html (fallback senza JS) viene
+      // riallineato ai dati correnti di WEDDING_EVENTS.
       control.setAttribute("href", WeddingIcs.googleTemplateUrl(event));
     }
 
     control.addEventListener("click", (e) => {
       if (action === "google") {
-        // L'href statico in index.html resta la fonte principale; qui solo fallback.
+        // L'href è già stato impostato all'init: senza JS resta quello statico
+        // di index.html. Qui si copre solo il caso in cui manchi del tutto.
         if (!control.getAttribute("href")) {
           control.setAttribute("href", WeddingIcs.googleTemplateUrl(event));
         }
