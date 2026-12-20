@@ -122,6 +122,11 @@ main:focus-visible {
   scroll-margin-top: 90px;
 }
 
+/* Le ancore interne non finiscono sotto l'header fisso (mobile first) */
+main [id] {
+  scroll-margin-top: 84px;
+}
+
 .rsvp-result h3:focus {
   outline: none;
 }
