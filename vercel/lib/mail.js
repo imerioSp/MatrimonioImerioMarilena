@@ -17,7 +17,7 @@ export function exportDownloadUrl() {
 export async function sendNotification({ record, downloadUrl }) {
   const apiKey = process.env.RESEND_API_KEY;
   const to = process.env.NOTIFY_EMAIL;
-  const from = process.env.RESEND_FROM || "Matrimonio Imerio e Marilena <onboarding@resend.dev>";
+  const from = process.env.RESEND_FROM || "Sito matrimonio <onboarding@resend.dev>";
   if (!apiKey || !to) {
     throw new Error("Configurazione email incompleta.");
   }
@@ -25,7 +25,7 @@ export async function sendNotification({ record, downloadUrl }) {
   const name = record.guestName;
   const subject = `Nuova conferma RSVP: ${name}`;
   const text = [
-    "Ciao Imerio,",
+    "Ciao,",
     "",
     `${name} ha compilato il modulo RSVP.`,
     `Presenza: ${record.attendance}`,
@@ -37,7 +37,7 @@ export async function sendNotification({ record, downloadUrl }) {
   ].join("\n");
 
   const html = `
-    <p>Ciao Imerio,</p>
+    <p>Ciao,</p>
     <p><strong>${escapeHtml(name)}</strong> ha compilato il modulo RSVP.</p>
     <p>Presenza: ${escapeHtml(record.attendance)}</p>
     <p><a href="${escapeHtml(downloadUrl)}">Scarica il file Excel con tutte le conferme</a></p>

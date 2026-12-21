@@ -1,5 +1,5 @@
 /**
- * Matrimonio Imerio & Marilena · service worker minimo
+ * Sito matrimonio · service worker minimo
  *
  * - precache degli asset principali del sito;
  * - cache-first per CSS, JS, font e immagini;

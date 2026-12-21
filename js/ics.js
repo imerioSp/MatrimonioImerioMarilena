@@ -144,7 +144,7 @@
     const opts = options || {};
     const reminders = opts.reminders || [{ trigger: "-P7D" }, { trigger: "-P1D" }];
     const dtstamp = opts.dtstamp || formatUtc(new Date());
-    const uid = event.uid || (event.id + "@imeriosp.github.io");
+    const uid = event.uid || (event.id + "@example.com");
     const summary = event.title;
     const lines = [
       "BEGIN:VEVENT",
@@ -178,7 +178,7 @@
     }
     const lines = [
       "BEGIN:VCALENDAR",
-      "PRODID:-//Imerio e Marilena//Matrimonio 2027//IT",
+      "PRODID:-//Sito Matrimonio//Matrimonio 2027//IT",
       "VERSION:2.0",
       "CALSCALE:GREGORIAN",
       "METHOD:PUBLISH"
