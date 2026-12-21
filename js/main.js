@@ -33,7 +33,22 @@ document.addEventListener("DOMContentLoaded", () => {
   initFaqAccordion();
   initInfoLinks();
   initDeepLinkHash();
+  initServiceWorker();
 });
+
+/* 11. PWA: registro del service worker non bloccante.
+   Se il browser non lo supporta (o non è HTTPS), il sito funziona normalmente. */
+function initServiceWorker() {
+  if (!("serviceWorker" in navigator)) return;
+  const isSecure = location.protocol === "https:" || ["localhost", "127.0.0.1"].includes(location.hostname);
+  if (!isSecure) return;
+
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {
+      // Nessun errore visibile: l'installazione è un extra, non un requisito.
+    });
+  });
+}
 
 /* 1. Navigazione & Menu Mobile */
 function initHeaderAndMenu() {
