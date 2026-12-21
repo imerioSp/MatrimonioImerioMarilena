@@ -2,14 +2,14 @@
  * Dati dell'evento per la sezione calendario.
  * Timezone: Europe/Rome
  *
- * L'orario di fine (16:15) non è stato indicato da Imerio: è quello
+ * L'orario di fine (16:15) non è stato indicato dagli sposi: è quello
  * della cerimonia, preso dal programma (inizio della passeggiata
  * verso Palazzo Belvedere).
  */
 var WEDDING_EVENTS = [
   {
     id: "matrimonio",
-    uid: "matrimonio-2027-10-09@imeriosp.github.io",
+    uid: "matrimonio-2027-10-09@example.com",
     title: "Matrimonio di Imerio e Marilena",
     start: "2027-10-09T14:50:00",
     end: "2027-10-09T16:15:00",

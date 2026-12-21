@@ -20,7 +20,7 @@ export const COLUMNS = [
  */
 export async function buildWorkbook(records) {
   const workbook = new ExcelJS.Workbook();
-  workbook.creator = "RSVP Matrimonio Imerio e Marilena";
+  workbook.creator = "RSVP Matrimonio";
   workbook.created = new Date();
 
   const sheet = workbook.addWorksheet("Conferme RSVP", {

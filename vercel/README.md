@@ -17,4 +17,4 @@ npm ci
 npm test
 ```
 
-Il deploy su Vercel e le chiavi si fanno solo dopo l'ok di Imerio. Le variabili d'ambiente sono elencate in `.env.example` (senza valori).
+Il deploy su Vercel e le chiavi si fanno solo dopo l'ok degli sposi. Le variabili d'ambiente sono elencate in `.env.example` (senza valori).

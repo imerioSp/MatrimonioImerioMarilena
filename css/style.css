@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Imerio & Marilena · 9 Ottobre 2027
+   Sito matrimonio · 9 Ottobre 2027
    Palette ispirata alla partecipazione stampata:
    - Carta cotone avorio: #FAF7F2 / #F3ECE3
    - Nastro organza pesca cipria: #EBC3AE / #F6DFD2
@@ -1367,7 +1367,7 @@ input:focus, select:focus, textarea:focus {
   margin-bottom: 0;
 }
 
-/* Segnaposti da compilare (ben visibili finché Imerio non fornisce i dati) */
+/* Segnaposti da compilare (ben visibili finché i dati non sono forniti) */
 .placeholder {
   background: none;
   color: var(--ink-muted);

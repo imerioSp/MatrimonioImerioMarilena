@@ -3,7 +3,7 @@
 Struttura del Progetto
 
 ```text
-matrimonio-imerio-marilena/
+sito-matrimonio/
 ├── index.html               # Pagina principale
 ├── css/
 │   └── style.css            # Foglio di stile completo (responsive mobile e desktop)

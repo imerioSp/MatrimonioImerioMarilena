@@ -280,7 +280,7 @@ function initRsvpForm() {
     const honeypot = form.querySelector('input[name="website"]')?.value || "";
 
     const lines = [
-      "RSVP Matrimonio Imerio & Marilena (9 ottobre 2027)",
+      "RSVP Matrimonio (9 ottobre 2027)",
       "--------------------------------------------------",
       `Ospite/i: ${guestName}`,
       `Presenza: ${attendance}`
@@ -301,7 +301,7 @@ function initRsvpForm() {
     const messageText = lines.join("\n");
 
     try {
-      localStorage.setItem("rsvp_imerio_marilena_last", messageText);
+      localStorage.setItem("rsvp_last_draft", messageText);
     } catch (err) {
       // Ignora se storage non disponibile
     }

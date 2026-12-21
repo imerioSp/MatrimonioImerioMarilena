@@ -1,5 +1,5 @@
 /**
- * Matrimonio Imerio & Marilena · 9 Ottobre 2027
+ * Sito matrimonio · 9 Ottobre 2027
  * Configurazione centrale e interazioni della pagina
  */
 // Segna che JS è attivo: le animazioni .reveal partono solo con questa classe,
