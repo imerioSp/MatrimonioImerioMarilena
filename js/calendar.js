@@ -30,7 +30,7 @@ function initCalendarSection() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = "matrimonio-imerio-marilena.ics";
+    link.download = "matrimonio.ics";
     document.body.appendChild(link);
     link.click();
     link.remove();
