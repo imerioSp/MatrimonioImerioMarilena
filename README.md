@@ -114,7 +114,7 @@ In `js/main.js`, all'inizio:
 ```js
 const CONFIG = {
   weddingDateISO: "2027-10-09T15:00:00+02:00", // data del countdown
-  whatsappNumber: "",   // es. "393331234567" (senza +)
+  whatsappNumber: "",   // numero internazionale, solo cifre (senza +)
   emailAddress: "",     // indirizzo per il pulsante email
   rsvpEndpoint: "https://…/api/rsvp", // se vuoto: il modulo resta solo locale
   formspreeEndpoint: "" // alternativa usata solo se rsvpEndpoint è vuoto
