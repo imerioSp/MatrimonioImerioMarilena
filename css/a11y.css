@@ -94,7 +94,8 @@ main:focus-visible {
   font-size: 0.95rem;
 }
 
-.form-errors[hidden] {
+.form-errors[hidden],
+.form-errors:empty {
   display: none;
 }
 

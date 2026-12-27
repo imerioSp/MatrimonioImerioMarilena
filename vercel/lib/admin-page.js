@@ -51,7 +51,7 @@ export function adminPageHtml() {
       background: #fff;
     }
     input:focus, button:focus-visible {
-      outline: 3px solid color-mix(in srgb, var(--focus) 45%, white);
+      outline: 3px solid var(--focus);
       outline-offset: 2px;
     }
     .row-actions, .toolbar, .login-actions {
@@ -122,7 +122,7 @@ export function adminPageHtml() {
   </style>
 </head>
 <body>
-  <div class="wrap">
+  <main class="wrap">
     <header>
       <h1>Conferme RSVP</h1>
       <p class="lead">Area riservata per consultare, scaricare ed eliminare le conferme del matrimonio. Il codice di accesso resta solo su questo dispositivo, per la durata della sessione.</p>
@@ -169,14 +169,14 @@ export function adminPageHtml() {
         </table>
       </div>
     </section>
-  </div>
+  </main>
 
   <dialog id="confirmDialog" aria-labelledby="confirmTitle" aria-describedby="confirmText">
     <h2 id="confirmTitle">Eliminare questa conferma?</h2>
     <p id="confirmText">L'operazione non si può annullare. La conferma sarà tolta dall'elenco e dal file Excel.</p>
     <div class="row-actions">
       <button type="button" class="btn-danger" id="confirmDelete">Elimina</button>
-      <button type="button" class="btn-outline" id="confirmCancel">Annulla</button>
+      <button type="button" class="btn-outline" id="confirmCancel" autofocus>Annulla</button>
     </div>
   </dialog>
 
