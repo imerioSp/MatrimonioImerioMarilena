@@ -76,7 +76,6 @@ function initRsvpForm() {
     attendanceRadios.forEach((radio) => setInvalid(radio, false));
     setInvalid(adultsCountEl, false);
     if (errorsSummary) {
-      errorsSummary.hidden = true;
       errorsSummary.replaceChildren();
     }
   }
@@ -125,7 +124,6 @@ function initRsvpForm() {
   function showSummary(problems) {
     if (!errorsSummary) return;
     if (!problems.length) {
-      errorsSummary.hidden = true;
       errorsSummary.replaceChildren();
       return;
     }
@@ -145,7 +143,6 @@ function initRsvpForm() {
     });
 
     errorsSummary.replaceChildren(title, list);
-    errorsSummary.hidden = false;
   }
 
   function renderResult(kind) {

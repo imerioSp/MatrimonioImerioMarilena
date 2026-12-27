@@ -274,7 +274,7 @@ function fillValidForm(window, document) {
 test("RSVP: errori per campo, focus sul primo errore e sommario role=alert", async () => {
   await withPage({}, async ({ window, document, fetchCalls }) => {
     const summary = getByRole(document, "alert");
-    assert.equal(summary.hidden, true);
+    assert.equal(summary.textContent.trim(), "");
 
     submitForm(window, document.getElementById("rsvpForm"));
     await tick();
@@ -402,7 +402,7 @@ test("RSVP: priorità del messaggio d'errore (error, poi message, poi fallback)"
 test("Calendario: senza JS l'href statico resta un fallback valido", () => {
   const dom = new JSDOM(HTML, { url: "http://localhost/" });
   try {
-    const link = getByRole(dom.window.document, "link", { name: "Google Calendar" });
+    const link = getByRole(dom.window.document, "link", { name: /Google Calendar/ });
     const url = new URL(link.href);
     assert.equal(url.searchParams.get("dates"), "20271009T145000/20271009T161500");
     assert.equal(url.searchParams.get("ctz"), "Europe/Rome");
@@ -422,7 +422,7 @@ test("Calendario: href Google Calendar riallineato ai dati all'init, senza dipen
       }
     },
     async ({ document }) => {
-      const link = getByRole(document, "link", { name: "Google Calendar" });
+      const link = getByRole(document, "link", { name: /Google Calendar/ });
       const url = new URL(link.href);
       assert.equal(url.searchParams.get("dates"), "20271009T173000/20271009T190000");
       assert.equal(url.searchParams.get("ctz"), "Europe/Rome");
